@@ -1,0 +1,1382 @@
+# ----------------------------------------
+# Resumo dos relatórios
+# Conta: TEMPLO.cc
+# Propriedade: Classplay
+# ----------------------------------------
+#  
+# Data de início: 20250607
+# Data de término: 20250904
+Nª semana,Usuários ativos
+0001,40
+0002,45
+0003,60
+0004,50
+0005,40
+0006,42
+0007,40
+0008,41
+0009,66
+0010,78
+0011,123
+0012,111
+0013,129
+
+# Data de início: 20250607
+# Data de término: 20250904
+Nª semana,Novos usuários
+0001,15
+0002,18
+0003,33
+0004,25
+0005,14
+0006,14
+0007,18
+0008,24
+0009,31
+0010,44
+0011,84
+0012,53
+0013,61
+
+# Data de início: 20250607
+# Data de término: 20250904
+Nª semana,Tempo médio de engajamento por usuário ativo
+0001,165.075
+0002,120
+0003,255
+0004,224.08
+0005,154.55
+0006,167.23809523809524
+0007,120.45
+0008,56.8780487804878
+0009,478.9848484848485
+0010,441.8333333333333
+0011,563.9837398373984
+0012,663.9639639639639
+0013,343.25581395348837
+
+# Data de início: 20250607
+# Data de término: 20250904
+Nª semana,Receita total
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+
+#  
+# Data de início: 20250607
+# Data de término: 20250904
+ID do país,Usuários ativos
+AO,3
+AU,1
+BR,464
+ES,2
+IE,1
+IL,1
+IN,2
+US,36
+UY,1
+
+# Data de início: 20250607
+# Data de término: 20250904
+País,Usuários ativos
+BR,464
+US,36
+AO,3
+ES,2
+IN,2
+AU,1
+IE,1
+
+# Qual é a tendência dos usuários ativos?
+# Data de início: 20250607
+# Data de término: 20250904
+Nº dia,30 dias,7 dias,1 dia
+0000,197,57,0
+0001,190,56,2
+0002,195,49,13
+0003,191,41,8
+0004,179,41,11
+0005,173,37,9
+0006,169,36,10
+0007,157,40,6
+0008,149,41,5
+0009,158,47,16
+0010,164,53,13
+0011,161,55,12
+0012,155,54,2
+0013,147,49,4
+0014,142,45,3
+0015,141,44,2
+0016,145,39,13
+0017,156,43,17
+0018,158,45,12
+0019,160,49,11
+0020,165,59,18
+0021,161,60,3
+0022,152,60,2
+0023,157,57,12
+0024,160,51,15
+0025,151,48,10
+0026,153,53,16
+0027,155,50,18
+0028,152,50,3
+0029,147,50,3
+0030,149,48,8
+0031,151,44,11
+0032,146,44,10
+0033,146,41,15
+0034,145,37,10
+0035,147,40,5
+0036,144,40,3
+0037,153,52,23
+0038,155,52,6
+0039,149,53,8
+0040,144,48,10
+0041,140,45,6
+0042,139,42,0
+0043,140,43,2
+0044,144,35,10
+0045,150,41,17
+0046,143,38,4
+0047,140,39,11
+0048,136,38,3
+0049,135,40,3
+0050,127,42,6
+0051,132,44,14
+0052,136,41,13
+0053,137,45,10
+0054,137,41,7
+0055,137,42,3
+0056,130,41,1
+0057,122,38,3
+0058,123,31,3
+0059,126,31,13
+0060,136,47,29
+0061,144,56,27
+0062,149,65,22
+0063,145,66,3
+0064,143,67,3
+0065,161,86,38
+0066,171,95,25
+0067,167,86,21
+0068,167,80,17
+0069,170,78,17
+0070,165,78,3
+0071,164,77,7
+0072,174,69,31
+0073,180,66,20
+0074,183,67,21
+0075,185,77,26
+0076,232,121,68
+0077,231,123,7
+0078,231,123,3
+0079,240,124,32
+0080,245,122,26
+0081,250,124,28
+0082,252,121,26
+0083,255,91,25
+0084,261,111,35
+0085,262,112,9
+0086,288,129,56
+0087,298,138,34
+0088,311,151,64
+0089,317,153,35
+
+#  
+# Data de início: 20250607
+# Data de término: 20250904
+Título da página e classe da tela,Visualizações
+Página inicial | Classplay,2799
+Prompts | Classplay,1453
+Agentes IA | Classplay,1195
+Gerenciamento de curso e categoria | Classplay,927
+Classplay,740
+Pesquisa | Administração | Classplay,504
+Ferramentas | Classplay,466
+Editar configurações do curso | Classplay,421
+Métodos de inscrição | Classplay,285
+Turmas Templo,284
+Agente Generativo | Classplay,268
+Prompts Freemium | Classplay,230
+Curso: Lápis Raro | Classplay,188
+Editar curso: O Mundo dos Agentes | Classplay,158
+WOW Templo,151
+Biblioteca de Ferramentas,149
+Curso: Modelos de IA | Classplay,146
+Curso: Introdução à IA Generativa | Classplay,137
+Turma Formação de Professores,130
+Agentes IA,121
+Onboarding de Professores(as),113
+Sincronização de coorte | Classplay,110
+Avisos do site | Classplay,91
+Turma JBS - IA + MKT,90
+Editar curso: Introdução à IA Generativa | Classplay,88
+Construa Seu Prompt,86
+Curso: BRASAS | Classplay,84
+Curso: FCA: Formação de Talentos | Classplay,84
+Inscrição em coorte por campo de perfil | Classplay,84
+Prompts para Marketing,79
+1. Introdução à IAG no Marketing Digital,71
+Editar curso: FCA: Formação de Talentos | Classplay,69
+Curso: O Mundo dos Agentes | Classplay,68
+casos-uso | Classplay,65
+Estratégia 2025,61
+Turma Dannemann - IA + LAW,61
+BRASASJOR.0925T1: Playlist de Estudos - Módulo 1 | Classplay,54
+Editar curso: 🔒 IA + Branding | Classplay,54
+LAPISRARO.0925T1: Apresentação - Aulas 1 e 2 | Classplay,54
+Introdução à Inteligência Artificial Generativa,52
+Prompts Jurídicos,52
+WOW Templo [ways of work],52
+LAPISRARO.0925T1: Playlist de Estudos - Módulo 1 | Classplay,49
+Classplay | Home,47
+Editar curso: Modelos de IA | Classplay,47
+O Mundo dos Agents,47
+Prompts para Recursos Humanos,47
+ClassPlay | Configurações de tema personalizado | Aparência | Administração | Classplay,46
+Curso: 🔒 IA + Branding | Classplay,43
+Repositório de Conteúdos,43
+Editar curso: 🔒 Imagem & Vídeo | Classplay,42
+Editar curso: O Básico de IA Generativa no Marketing Digital | Classplay,41
+Erro | Classplay,41
+MÓDULO 1 – Boas-vindas ao Templo,41
+Curso: O Mundo dos Agents | Classplay,40
+Editar curso: IA Generativa no Marketing Digital | Classplay,39
+Gerenciar inscrições manuais | Classplay,38
+LAPISRARO.0925T1: Playbook de Desafios - Módulo 1 | Classplay,38
+Lista de Agentes GPT Avançados,38
+MÓDULO 1 - Fundamentos e Engenharia de Prompts,38
+Aprenda Rápido: Mini Cursos Temáticos,37
+Configurações da página principal | Página principal | Administração | Classplay,37
+MÓDULO 1 - IAG + Prompts + ChatGPT,37
+Coortes do sistemas | Classplay,36
+Parte 1,36
+Rituais do Templo,36
+Curso: Masterclasses | Classplay,35
+Editar curso: IA para Advogados | Classplay,35
+MÓDULO 3 - Agentes de IA,35
+MÓDULO 2 – Como Entregamos Educação,34
+Editar curso: 🔒 Operações de Marketing | Classplay,33
+O Básico de IAGen no MKT Digital,33
+Onboarding Templo,33
+Curso: eBooks | Classplay,32
+Guia de Cultura,32
+Novo Arquivo | TEMPLO.FCA | Classplay,31
+Temas | Aparência | Administração | Classplay,31
+Atração e Recrutamento de Talento,30
+Editar curso: 🔒 O Básico de I.A no Marketing | Classplay,30
+MÓDULO 3 – Operações e Logística,30
+Classplay: Participantes | Classplay,29
+Logs | Classplay,29
+Revisão e Análise de Documentos Jurídicos,29
+Editar curso: 🔒 O Mundo dos Agents | Classplay,28
+MÓDULO 2 - Toolbox Generativo,28
+Masterclasses,26
+Desenvolvimento e Capacitação,25
+Editar curso: O Mundo dos Agents | Classplay,25
+Meus cursos | Classplay,25
+Produção e Automação de Peças Jurídicas,25
+Search | Administration | Classplay,25
+Curso: 🔒 O Mundo dos Agents | Classplay,24
+Editar curso: Dannemann [IA + Law] | Classplay,24
+Home | Classplay,24
+MÓDULO 4 - Generative Mkt in Action,24
+Análise Preditiva e Estratégia,23
+Curso: Imagem & Vídeo | Classplay,23
+Curso: Onboarding de Professores | Classplay,23
+Cursos,23
+Editar curso: Lápis Raro | Classplay,23
+"Seção: 🔒 Crie tom de voz, estilo, personas e muito mais com ferramentas de IA. | 🔒 IA + Branding | Classplay",23
+Classplay: Relatório de atividade | Classplay,22
+Curso: IA + Branding | Classplay,22
+MÓDULO 4 – Comunidade e Desenvolvimento Contínuo,22
+Adequação de Linguagem Jurídica,21
+Agentes Jurídicos,21
+Curso: O Básico de IA Generativa no Marketing Digital | Classplay,21
+Código HTML adicional | Aparência | Administração | Classplay,21
+Workflows,21
+BRASASJOR.0925T1: Apresentação Aula 1 - Módulo 1 | Classplay,20
+Biblioteca Templo,20
+Editar curso: BRASAS | Classplay,20
+Editar curso: IA + Branding | Classplay,20
+Editar curso: O Básico de IAGen no Marketing Digital | Classplay,20
+Gestão de Desempenho e Carreira,20
+Notificações | Classplay,20
+Tutoriais Templo,20
+Compliance e Auditoria Jurídica,19
+Editar curso: Freemium Simulado | Classplay,19
+Lista de usuários | Contas | Usuários | Administração | Classplay,19
+Preferências | Classplay,19
+Purge caches | Development | Administration | Classplay,19
+Competências do curso | Classplay,18
+Curso: Dannemann [IA + Law] | Classplay,18
+Curso: Freemium Simulado | Classplay,18
+Curso: O Básico de IAGen no Marketing Digital | Classplay,18
+IntroIAG: Participantes | Classplay,18
+Pesquisa e Análise de Dores Jurídicas,18
+Turma Agência Global - IA + MKT,18
+Controle - Templo,17
+Engajamento e Cultura Organizacional,17
+Novo Área de texto e mídia | MundoAgents | Classplay,17
+Curso: IA para Advogados | Classplay,16
+Editar curso: Análise de Dados | Classplay,16
+Estratégias Processuais e Atuação Jurídica,16
+Mudar papel para... | Classplay,16
+Acrescentar um coorte | Classplay,15
+Curso: Engenharia de Prompts | Classplay,15
+Editar curso: Imagem & Vídeo | Classplay,15
+Classplay: teste classplay | Classplay,14
+Cultura Templo,14
+Curso: Análise de Dados | Classplay,14
+Curso: 🔒 Imagem & Vídeo | Classplay,14
+Editar curso: Engenharia de Prompts | Classplay,14
+Editar curso: O Básico de IA no Marketing | Classplay,14
+Install plugins | Plugins | Administration | Classplay,14
+MASTERCLASSES: Participantes | Classplay,14
+Turma FSB (A) - IA + RP,14
+Catálogo de Ferramentas (04.25),13
+Controle,13
+Curso: Webinars | Classplay,13
+"Editar Seção: 🔒 Crie tom de voz, estilo, personas e muito mais com ferramentas de IA. | 🔒 IA + Branding | Classplay",13
+Editar curso: 🔒 O Básico de IAGen no Marketing Digital | Classplay,13
+Editar Área de texto e mídia: Quer acessar esse curso e aprender como você pode ... | OPMKT-FREE | Classplay,13
+Educação,13
+IA para Advogados,13
+PROMPTS: Participantes | Classplay,13
+Relatórios | Classplay,13
+casos-uso: Participantes | Classplay,13
+1. Fundamentos e Desenvolvimento de Agents,12
+Análise de Contrato de Parceria Comercial para Identificação de Cláusulas Abusivas,12
+Demo Day,12
+Editar Área de texto e mídia: Quer acessar esse curso e aprender todo o básico p... | MINI-BASICOMKT-FREE | Classplay,12
+Gestão Administrativa e Compliance,12
+DANNEMANNIA .0225T1: Participantes | Classplay,11
+Editar curso: Freemium Simulado 2 | Classplay,11
+LAPISRARO.0925T1: Apresentação Onboarding Classplay | Classplay,11
+Lixeira | Classplay,11
+MÓDULO 1 -  Engenharia de Prompts e Fundamentos de IA Generativa,11
+Novo Área de texto e mídia | TEMPLO.FCA | Classplay,11
+Plataformas Digitais,11
+Progresso da cópia do curso | Classplay,11
+Curso: 🔒 IA para Advogados | Classplay,10
+Editar curso: Operações de Marketing | Classplay,10
+Editar Área de texto e mídia: Inteligência Artificial: O Hype e a Realidade | IAG-MKTDigital. Freemium | Classplay,10
+Editar Área de texto e mídia: Quer acessar esse curso e aprender como utilizar I... | IMGMVIDEO-FREE | Classplay,10
+Editar Área de texto e mídia: Quer acessar esse curso e aprender como utilizar I... | MINI-IMAGEMVIDEO-FREE | Classplay,10
+IAG-MKTDigital: Participantes | Classplay,10
+Lista de Agentes GPT,10
+Microsoft Copilot,10
+MÓDULO 4 - Metodologia do Templo,10
+Novo Área de texto e mídia | MINI-IMAGEMVIDEO-FREE_1 | Classplay,10
+Perfil dos Monges,10
+Turma Carrefour - IA+T&D,10
+Administradores do site | Permissões | Usuários | Administração | Classplay,9
+Classplay: Aviso lorem ipsum | Classplay,9
+Curso: IA Generativa no Marketing Digital | Classplay,9
+Editar Seção: Aula 1 - Criação e Edição de Imagens com IA | FCA: Formação de Talentos | Classplay,9
+Editar curso: 🔒 IA para Advogados | Classplay,9
+Assistente de Brainstorming,8
+BRASASJOR.0925T1: Participantes | Classplay,8
+Configurações avançadas de tema | Aparência | Administração | Classplay,8
+Curso: O Básico de IA no Marketing | Classplay,8
+Curso: Tutoriais | Classplay,8
+Curso: 🔒 O Básico de I.A no Marketing | Classplay,8
+Debugging | Development | Administration | Classplay,8
+Editar Área de texto e mídia: COMECE POR AQUI O que você quer resolver hoje? Fale s... | Classplay,8
+LAPISRARO.0925T1: Apresentação Masterclass | Classplay,8
+LAPISRARO.0925T1: Participantes | Classplay,8
+MundoAgents : Tendências | Classplay,8
+MÓDULO 2 - Agents e Aplicações em Diferentes Áreas,8
+Módulo 1: Introdução à IA Generativa,8
+O que você deve saber?,8
+PODCASTS: Participantes | Classplay,8
+Revisão de Contrato de Empreitada com Ênfase em Prazos e Penalidades,8
+Turma FSB (C) - IA + RP,8
+Turma FSB (D) - IA + RP,8
+Turma FSB (E) - IA + RP,8
+WEBINARS: Participantes | Classplay,8
+2. Criando e Aperfeiçoando Agents,7
+AGENTS-FREE: Participantes | Classplay,7
+Análise de Contrato de Compra e Venda de Imóveis para Identificação de Riscos Jurídicos (1),7
+Atividades do curso: BRASAS | Classplay,7
+Classplay: Modificar perfil | Classplay,7
+Curso: Operações de Marketing | Classplay,7
+Curso: Podcasts | Classplay,7
+Curso: 🔒 Operações de Marketing | Classplay,7
+Cursos | Aparência | Administração | Classplay,7
+EBOOKS: Participantes | Classplay,7
+"Editar seção: 🔒 Crie tom de voz, estilo, personas e muito mais com ferramentas de IA. | MINI.BRANDING-FREE | Classplay",7
+FERRAMENTAS: Participantes | Classplay,7
+IA-Advogados: Participantes | Classplay,7
+Instalar plugins | Plugins | Administração | Classplay,7
+LLMS: Participantes | Classplay,7
+Limpar caches | Desenvolvimento | Administração | Classplay,7
+Minuta de Petição Inicial para Revisão de Pensão Alimentícia,7
+MundoAgents : Ferramentas de Automação de Agentes | Classplay,7
+MÓDULO 1 - Fundamentos e Impactos da IA Generativa no Direito,7
+Novo Arquivo | BRASASJOR.0925T1 | Classplay,7
+Permissões em Curso: Introdução à IA Generativa | Classplay,7
+Prompt Engineer,7
+Sheila Moraes: Perfil público | Classplay,7
+TEMPLO.FCA: Participantes | Classplay,7
+Turma FSB (B) - IA + RP,7
+4. Agents Avançados: Integração com Ferramentas Externas,6
+AGENTESIA: Participantes | Classplay,6
+Adicionar um novo curso | Classplay,6
+Atividades do curso: Agente Generativo | Classplay,6
+Atividades do curso: Introdução à IA Generativa | Classplay,6
+Check Final,6
+Classplay: Perfil público (Página padrão de perfil) | Classplay,6
+Curso: Freemium Simulado 2 | Classplay,6
+Curso: 🔒 IA Generativa no Marketing Digital | Classplay,6
+Desenvolvedor de prompts para Midjourney,6
+Editar AI Prompts: Prompts | PROMPTS | Classplay,6
+Editar Seção: Aula Extra - Engenharia de Prompts | FCA: Formação de Talentos | Classplay,6
+Editar seção: | LLMS | Classplay,6
+Editar Área de texto e mídia: Quer acessar esse curso e aprender tudo sobre o us... | MINI.BRANDING-FREE | Classplay,6
+Engenheiro de Prompt Avançado,6
+Gestores Templo,6
+Identificação de Inconsistências em Contrato de Locação Comercial,6
+LAPISRARO.0925T1: Playlist de Estudos - Módulo 2 | Classplay,6
+MINI-BRANDING: Participantes | Classplay,6
+MINI-PROMPTS: Participantes | Classplay,6
+Meta-Prompts,6
+Novo Arquivo | LAPISRARO.0925T1 | Classplay,6
+Novo Área de texto e mídia | AGENTS-FREE | Classplay,6
+Novo Área de texto e mídia | IAGMKT-FREE | Classplay,6
+Novo Área de texto e mídia | MINI-BASICOMKT-FREE | Classplay,6
+Novo Área de texto e mídia | OPMKT-FREE | Classplay,6
+Produtividade Para Advogados,6
+TUTORIAIS: Participantes | Classplay,6
+Todos os coortes | Classplay,6
+Turma Brasas 2 - IA+Edu,6
+Active Campaign,5
+Analista de Descrição de Vaga para Atração de Talentos,5
+Análise de Contrato de Compra e Venda de Imóveis para Identificação de Riscos Jurídicos (2),5
+Análise e Visualização de Dados,5
+Assistente de Criação de Prompt para MidJourney,5
+Atividades do curso: Biblioteca de Prompts | Classplay,5
+COGNA: Advogados,5
+CPSS: Sistema de Resolução Contínua de Problemas Iterativos para Marketing,5
+Configurações HTML | Aparência | Administração | Classplay,5
+Contato do Templo,5
+Curso: 🔒 O Básico de IAGen no Marketing Digital | Classplay,5
+Editar seção: Aula Extra - Engenharia de Prompts | TEMPLO.FCA | Classplay,5
+Editar seção: Seção 1 | LLMS | Classplay,5
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agente | MundoAgents | Classplay,5
+IAG-MKTDigital | Classplay,5
+IAGMKT-FREE: Participantes | Classplay,5
+"Integração, Aplicação e Casos de Sucesso",5
+Interview Pro,5
+IntroIAG: Logs | Classplay,5
+MINI-BASICOMKT: Participantes | Classplay,5
+Meta-Prompt - Revisão de Prompts,5
+Minuta de Contestação para Processo de Indenização por Negativa Indevida de Plano de Saúde (1),5
+MundoAgents : Logs | Classplay,5
+MÓDULO 3 - Foco em Áreas Específicas com Casos de Uso,5
+Navegação | Aparência | Administração | Classplay,5
+Notifications | Administration | Classplay,5
+Novo Área de texto e mídia | IAADV-FREE | Classplay,5
+Novo Área de texto e mídia | MINI.BRANDING-FREE | Classplay,5
+PROMPTSFREE: Participantes | Classplay,5
+Personalização de idioma | Idioma | Administração | Classplay,5
+"Presentation and Slides GPT: PowerPoints, PDFs",5
+TEMPLOONB.0725T1: Diretrizes para Professores(a) | Classplay,5
+Webinars,5
+3. Workflows de Agents,4
+Agentes GPT para Recursos Humanos,4
+Análise SWOT Detalhada e Comparativa do Sites Concorrentes,4
+Automação para Advogados,4
+Business Transformation,4
+Comunicação de Projetos: Plano de Engajamento com Stakeholders,4
+Documentação: Classplay - Moodle,4
+EBOOKS: Manual de IAG para Treinamento e Desenvolvimento Organizacional | Classplay,4
+Editar Seção: Seção 1 | Modelos de IA | Classplay,4
+Editar curso: Template Padrão | Classplay,4
+Editar seção: Evoluindo Seu Agente  | MundoAgents | Classplay,4
+Editar seção: Módulo 1 | IntroIAG | Classplay,4
+Editar Área de texto e mídia: Aplicação: Como extrair o seu tom de voz e aplicar ao seu Agente | MundoAgents | Classplay,4
+Editar Área de texto e mídia: Como a IA pode ajudar a fazer as principais atividades do marketing digital | IAG-MKTDigital | Classplay,4
+"Editar Área de texto e mídia: Crie tom de voz, estilo, personas e muito mais com... | MINI.BRANDING-FREE | Classplay",4
+Editar Área de texto e mídia: Descubra o que você vai encontrar nos 5 módulos do... | IAG-MKTDigital | Classplay,4
+Editar Área de texto e mídia: Masterclass | IntroIAG | Classplay,4
+Editar Área de texto e mídia: Por que os Agentes IA mudam o paradigma da automação | MundoAgents | Classplay,4
+Editar Área de texto e mídia: Quer acessar esse curso e aprender todo o básico d... | IAGMKT-FREE | Classplay,4
+Editar Área de texto e mídia: Você está prestes a iniciar uma formação que não f... | TEMPLO.FCA | Classplay,4
+Editar Área de texto e mídia: Área de texto e mídia | MINI.BRANDING-FREE | Classplay,4
+Engenharia Reversa de Prompts,4
+Ferramentas externas LTI | Classplay,4
+Figma - Figjam AI,4
+Grupos | Classplay,4
+Luiza Abreu Lacerda: Perfil público | Classplay,4
+MINI-DADOS: Participantes | Classplay,4
+MINI-IMAGEMVIDEO: Participantes | Classplay,4
+Memorando Jurídico sobre Cláusulas Abusivas em Planos de Telefonia (1),4
+Minuta de Ação de Obrigação de Fazer para Liberação de Tratamento Médico (1),4
+MundoAgents : Workflow - Do Tom de Voz à Postagem | Classplay,4
+MundoAgents: Participantes | Classplay,4
+MundoAgents: Workflow - Do Tom de Voz à Postagem | Classplay,4
+Natalie Chamberlain: Perfil público | Classplay,4
+Notar | Classplay,4
+Novo Área de texto e mídia | LAPISRARO.0925T1 | Classplay,4
+Novo Área de texto e mídia | TEMPLOFRE.0125T1 | Classplay,4
+OPMARKETING: Participantes | Classplay,4
+Relatório do usuário | Agente Generativo | Classplay,4
+Seção: Seção 2 | 🔒 IA + Branding | Classplay,4
+TEMPLO.FCA: Apresentação aula 1 - módulo 1 | Classplay,4
+TEMPLOONB.0725T1: Manual dos Saberes | Classplay,4
+TEMPLOONB.0725T1: Participantes | Classplay,4
+Templates | Aparência | Administração | Classplay,4
+Turma BRDE - IA + LAW,4
+Visão geral dos Plugins | Plugins | Administração | Classplay,4
+Acordo Extrajudicial para Litígio Bancário,3
+Acordo Extrajudicial para Litígio Bancário (1),3
+Análise de Contrato de Compra e Venda de Imóveis para Identificação de Riscos Jurídicos,3
+Atividades do curso: Modelos de IA | Classplay,3
+Atividades do curso: O Mundo dos Agentes | Classplay,3
+Avaliador de Progresso de Desenvolvimento,3
+Banco de conteúdo | Classplay,3
+Bancos de questões | Classplay,3
+Business Development & Digital Marketing Plan,3
+Calendário | Aparência | Administração | Classplay,3
+Composição de Briefing,3
+Contrato de Prestação de Serviços de Consultoria Empresarial com Adequação à LGPD (1),3
+Copywriting GPT: Business & Marketing Copywriter,3
+Criação de Conteúdo para Treinamentos,3
+Curso: Template Padrão | Classplay,3
+Curso: 🔒 O Básico da IA Generativa no Marketing Digital | Classplay,3
+Cursos | Blocos | Plugins | Administração | Classplay,3
+Dora AI,3
+Editar Seção: Clique no botão para acessar o Chat GPT! | Modelos de IA | Classplay,3
+Editar Seção: Clique no botão para acessar o Claude! | Modelos de IA | Classplay,3
+Editar Seção: Evoluindo Seu Agente  | O Mundo dos Agentes | Classplay,3
+Editar Seção: Materiais Complementares | IA Generativa no Marketing Digital | Classplay,3
+Editar Seção: MÓDULO 1 - Texto e IA Generativa | FCA: Formação de Talentos | Classplay,3
+Editar seção: Aula 1 - Criação e Edição de Imagens com IA | TEMPLO.FCA | Classplay,3
+Editar seção: Clique no botão para acessar o Chat GPT! | LLMS | Classplay,3
+Editar seção: Materiais Complementares | IAG-MKTDigital. Freemium | Classplay,3
+Editar Área de texto e mídia: Acessar Agentes | LLMS | Classplay,3
+Editar Área de texto e mídia: Aplicando Framework de Agentes | MundoAgents | Classplay,3
+Editar Área de texto e mídia: Aula 3 | TEMPLO.FCA | Classplay,3
+Editar Área de texto e mídia: ChatGPT e Playground | IntroIAG | Classplay,3
+Editar Área de texto e mídia: Como estudar? | MundoAgents | Classplay,3
+Editar Área de texto e mídia: Descobrindo Agentes: Arquitetura e Aplicações | MundoAgents | Classplay,3
+Editar Área de texto e mídia: Descubra como a Inteligência Artificial está trans... | TEMPLOFRE.0125T1 | Classplay,3
+Editar Área de texto e mídia: Descubra o poder do Advanced Data Analysis no Chat... | MINI-DADOS | Classplay,3
+Editar Área de texto e mídia: Dominando as Ferramentas Avançadas do ChatGPT | IntroIAG | Classplay,3
+Editar Área de texto e mídia: Estudos de caso: Tendências de futuro no universo dos Agentes | MundoAgents | Classplay,3
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 1 | MundoAgents Freemium | Classplay,3
+Editar Área de texto e mídia: Mãos à Obra: Evoluindo Seu Agent - Parte 3 | MundoAgents | Classplay,3
+Editar Área de texto e mídia: O que são Workflows de Agentes e quando usá-los | MundoAgents | Classplay,3
+"Editar Área de texto e mídia: Para ter acesso ao material completo, incluindo cu... | MINI.BRANDING-FREE | Classplay",3
+Editar Área de texto e mídia: Produtividade com IA: Casos de Uso e Análise Efeitos | IAG-MKTDigital. Freemium | Classplay,3
+Editar Área de texto e mídia: Quer acessar esse curso e aprender tudo sobre o uso de I.A para construção de marca? Solicite acesso ao curso completo em (redacted) | MINI.BRANDING-FREE | Classplay,3
+Editar Área de texto e mídia: label491 | MundoAgents Freemium | Classplay,3
+Formulário de registro | Classplay,3
+Gerador de Descrição de Vaga Atrativa e Inclusiva,3
+Gerador de Exercícios Práticos para Avaliação de Competências,3
+Gerador de Material de Treinamento Personalizado,3
+Giulia Wada: Perfil público | Classplay,3
+Imagem & Vídeo,3
+Layout de Apresentação,3
+Logos | Aparência | Administração | Classplay,3
+MINI.BRANDING-FREE: Participantes | Classplay,3
+Marketing,3
+MundoAgents: Criando seu Assistente IA - Parte 1 | Classplay,3
+MÓDULO 2 - Técnicas e Ferramentas de IA Generativa para Advocacia,3
+MÓDULO 3 - IA Generativa e Automação de Fluxos Jurídicos,3
+MÓDULO 4 - Estratégias para Implementação e Uso Responsável da IA no Direito,3
+Módulos do Curso,3
+Posts de Mídia Social,3
+Relatório do usuário | BRASAS | Classplay,3
+Relatórios personalizados | Construtor de relatórios | Relatórios | Administração | Classplay,3
+Resumo da configuração do registro | Classplay,3
+Roteirista para Onboarding de Novos Colaboradores,3
+Seção: . | Modelos de IA | Classplay,3
+Seção: Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | IA + Branding | Classplay,3
+TEMPLO.FCA | Classplay,3
+TEMPLO.FCA: Apresentação Aula 1 Módulo 3 | Classplay,3
+TEMPLO.FCA: Apresentação aula 2/3/extra - módulo 1 | Classplay,3
+TUTORIAIS: Como criar agentes? by Anthropic | Classplay,3
+Thiago Manojo: Perfil público | Classplay,3
+Todos os cursos | Classplay,3
+Vincenzo Zandoná: Perfil público | Classplay,3
+AGENTS-FREEMIUM: Participantes | Classplay,2
+AI Agents | Módulos de atividade | Plugins | Administração | Classplay,2
+Acylino do Amaral Mariano Junior: Perfil público | Classplay,2
+Ada,2
+Adicionar um novo usuário | Contas | Usuários | Administração | Classplay,2
+Advogado Expert - Jurídico Brasileiro,2
+Agente Generativo: Perfil pessoal: Acylino do Amaral Mariano Junior | Classplay,2
+Analista de Comunicação Não-Verbal em Vídeo Entrevistas,2
+Analista de Feedback 360º,2
+Análise de Casos Emblemáticos sobre Guarda Compartilhada,2
+Análise de Contrato de Franquia para Riscos de Responsabilidade Solidária,2
+Análise de Precedentes sobre Responsabilidade Civil em Casos de Erro Médico,2
+Análise de Produtividade,2
+Assinantes | Classplay,2
+Atas de Reunião,2
+Atividades do curso: Ferramentas | Classplay,2
+Atividades do curso: Lápis Raro | Classplay,2
+Atividades do curso: O Básico de IAGen no Marketing Digital | Classplay,2
+Atividades do curso: Podcasts | Classplay,2
+Autoinscrição | Classplay,2
+Avaliador de Risco de Turnover,2
+Avaliação de Contrato de Prestação de Serviços,2
+Avaliação de Política de Privacidade x LGPD,2
+Avisos | Administração | Classplay,2
+Biblioteca de Agentes: Perfil pessoal: Camilla Magalhaes Silva | Classplay,2
+Biblioteca de Agentes: Perfil pessoal: Eder Antonio Milani Bernardes | Classplay,2
+Biblioteca de Prompts PRODUTIVIDADE: Perfil pessoal: Camila Barbosa | Classplay,2
+Biblioteca de Prompts: Perfil pessoal: Ana Lucia Machado Carneiro | Classplay,2
+Campos personalizados do Coorte | Contas | Usuários | Administração | Classplay,2
+Carta Formal sobre Consequências Legais de uma Reintegração de Posse,2
+Checklist para Auditoria de Contratos de Terceirização,2
+Chief Marketing Officer,2
+Cimi RH,2
+Classplay: Logs da última hora | Classplay,2
+Classplay: teste classplay: teste classplay | Classplay,2
+Conclusão de atividade padrão | Classplay,2
+Configurações de filtro em Curso: 🔒 O Mundo dos Agents | Classplay,2
+Configurações padrão dos cursos | Configurações padrão | Cursos | Administração | Classplay,2
+Contrato de Prestação de Serviços de Consultoria Empresarial com Adequação à LGPD,2
+Coortes | Classplay,2
+Cores do cartão do curso. | Aparência | Administração | Classplay,2
+Criador de Descrição de Cargos,2
+Criador de Política Interna,2
+Current release information | Classplay,2
+Curso:  Acessar Agentes | Classplay,2
+DANNEMANNIA .0225T1: Playlist de Estudos Módulo 1 | Classplay,2
+Debugging | Desenvolvimento | Administração | Classplay,2
+Demonstrações ao usuário | Aparência | Administração | Classplay,2
+Desenvolvedor de Simulação para Avaliação de Habilidades,2
+Desenvolvimento de Layout para Landing Pages,2
+Dr. Data Pro: Estudos em Data Science,2
+EBOOKS: Manual sobre ChatGPT + IAG | Classplay,2
+EBOOKS: What Are ChatGPT and Its Friends? | Classplay,2
+Editar AI Agents: Agentes IA | AGENTESIA | Classplay,2
+Editar AI Prompts: Prompts Freemium | PROMPTSFREE | Classplay,2
+Editar Arquivo: Apresentação aula 1 - módulo 1 | TEMPLO.FCA | Classplay,2
+Editar Arquivo: Workflow - Do Tom de Voz à Postagem | MundoAgents | Classplay,2
+Editar Seção: Aula 2 - Criando com IA: Textos e Prompting Estratégico | FCA: Formação de Talentos | Classplay,2
+Editar Seção: Clique no botão para acessar | Modelos de IA | Classplay,2
+Editar Seção: Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | IA + Branding | Classplay,2
+Editar Seção: Módulo 1 - Advanced Data Analysis | Análise de Dados | Classplay,2
+Editar Seção: Módulo 1 - O que são prompts? Prompts Básicos | Engenharia de Prompts | Classplay,2
+Editar Seção: Módulo 1 | 🔒 IA + Branding | Classplay,2
+"Editar Seção: Módulo 2 - Meta Prompts e Prompts Recursivos (COT, TOT) | Engenharia de Prompts | Classplay",2
+Editar Seção: Seção 3 | Modelos de IA | Classplay,2
+Editar curso: BRASASJOR.0925T1 | Classplay,2
+Editar curso: Masterclasses | Classplay,2
+Editar curso: Onboarding de Professores | Classplay,2
+Editar curso: 🔒 IA Generativa no Marketing Digital | Classplay,2
+Editar opções da categoria | Classplay,2
+Editar seção: . | LLMS | Classplay,2
+Editar seção: Aula 2 - Criando com IA: Textos e Prompting Estratégico | TEMPLO.FCA | Classplay,2
+Editar seção: Brainstorm de Marketing com ChatGPT | OPMKT-FREE | Classplay,2
+Editar seção: Clique no botão para acessar o Claude! | LLMS | Classplay,2
+Editar seção: Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | MINI.BRANDING-FREE | Classplay,2
+"Editar seção: Crie tom de voz, estilo, personas e muito mais com ferramentas de IA. | MINI.BRANDING-FREE | Classplay",2
+Editar seção: Desvendando os Mistérios da IA Generativa | IntroIAG | Classplay,2
+Editar seção: Módulo 1 - Advanced Data Analysis | MINI-DADOS | Classplay,2
+Editar seção: Módulo 1 - Fundamentos e Desenvolvimento de Agentes | MundoAgents | Classplay,2
+Editar seção: Módulo 1 - O que são prompts? Prompts Básicos | MINI-PROMPTS | Classplay,2
+"Editar seção: Módulo 2 - Meta Prompts e Prompts Recursivos (COT, TOT) | MINI-PROMPTS | Classplay",2
+Editar seção: Módulo 2 | IntroIAG | Classplay,2
+Editar seção: Por que os Agentes IA mudam o paradigma da automação | MundoAgents | Classplay,2
+Editar seção: Seção 3 | LLMS | Classplay,2
+Editar Área de texto e mídia: Ampliando Horizontes: interagindo com Agentes nativos do Google Gemini | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Aplicando Framework de Agents | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Aplicação: Como extrair o seu tom de voz e aplicar ao seu agent | MundoAgents | Classplay,2
+"Editar Área de texto e mídia: Aplicação: utilizando o seu Agente para criar planejamento, imagens e posts | MundoAgents | Classplay",2
+"Editar Área de texto e mídia: Aplicação: utilizando o seu agent para criar planejamento, imagens e posts | MundoAgents | Classplay",2
+Editar Área de texto e mídia: Aprenda como funcionam chatbots e ferramentas de I... | TEMPLO2FR.0125T1 | Classplay,2
+Editar Área de texto e mídia: Aula 2 - Modulo 2 | TEMPLO.FCA | Classplay,2
+Editar Área de texto e mídia: Como a IA generativa está revolucionando o mundo do marketing | IAG-MKTDigital | Classplay,2
+Editar Área de texto e mídia: Conexão Avançada: Integração de Agentes com o seu Gmail | MundoAgents | Classplay,2
+"Editar Área de texto e mídia: Contexto, Personas e System Roles em prompts | IAG-MKTDigital | Classplay",2
+Editar Área de texto e mídia: Continue a explorar as capacidades avançadas do Ch... | MINI-DADOS | Classplay,2
+"Editar Área de texto e mídia: Dados, privacidade e ética: Segurança na Era da IA | IA-Advogados | Classplay",2
+Editar Área de texto e mídia: Descobrindo Agents: Arquitetura e Aplicações | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Descubra o Mundo dos Agents! | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Desvendando os Mistérios da IA Generativa - Parte I | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Desvendando os Mistérios da IA Generativa - Primeira Sessão | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Estudos de caso: Ferramentas de automatização de Agentes | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Evoluindo Seu Agente: Integrando com o seu Google Agenda (Parte 1) | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Evoluindo Seu Agente: Integrando com o seu Google Agenda (Parte 2) | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Evoluindo Seu Agente: Integrando com o seu Google Agenda | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Explorando o Ecossistema OpenAI: GPT Store e agentes da comunidade | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Explorando o Ecossistema OpenAI: GPT Store e agents da comunidade | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Explore como dominar a engenharia de prompts pode ... | MINI-BRANDING | Classplay,2
+Editar Área de texto e mídia: Fireflies e Tactiq | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Gerenciamento de Tempo com IA: Automatizando rotinas | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Ilustradores e Designers: esse módulo é para vocês :) | IAG-MKTDigital | Classplay,2
+Editar Área de texto e mídia: Inteligência Artificial: O Hype e a Realidade | IAG-MKTDigital | Classplay,2
+Editar Área de texto e mídia: Mistral e Grok | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 1 | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 2 | MundoAgents | Classplay,2
+"Editar Área de texto e mídia: Na aula, você vai aprender a criar imagens educaci... | TEMPLO.FCA | Classplay",2
+Editar Área de texto e mídia: Nessa aula você vai aprender como criar prompts ef... | TEMPLO.FCA | Classplay,2
+Editar Área de texto e mídia: O que são Workflows de agents e quando usá-los | MundoAgents | Classplay,2
+Editar Área de texto e mídia: O que são prompts? Prompts Básicos | MINI-PROMPTS | Classplay,2
+Editar Área de texto e mídia: O que são prompts? Segredos que ninguém te conta! | IAG-MKTDigital | Classplay,2
+Editar Área de texto e mídia: O que são prompts? Segredos que ninguém te conta! | IAG-MKTDigital. Freemium | Classplay,2
+Editar Área de texto e mídia: Por que os AI Agents mudam o paradigma da automação | MundoAgents | Classplay,2
+Editar Área de texto e mídia: Possibilidades e Usos | IntroIAG | Classplay,2
+Editar Área de texto e mídia: Quer acessar esse curso e aprender como utilizar I... | MINI-IMAGEMVIDEO-FREE_1 | Classplay,2
+Editar Área de texto e mídia: Quer acessar esse curso e dominar tudo sobre Agents? Solicite acesso ao curso completo em (redacted) | AGENTS-FREE | Classplay,2
+Equipes,2
+Escritor do Futuro: Revisor de Texto,2
+Especialista RH 360,2
+Evidência de aprendizagem prévia | Classplay,2
+Fazer upload de coortes | Classplay,2
+Framer,2
+Free YouTube Summarizer,2
+Gerador de Comunicado Interno,2
+Gerador de Relatório de Turnover,2
+Gerador de Sugestões de Feedback Construtivo,2
+Gerenciamento de usuário | Contas | Usuários | Administração | Classplay,2
+Guia Prático de Recrutamento e Seleção,2
+HR Recruitment Optimizer,2
+IAADV-FREE: Participantes | Classplay,2
+IMGMVIDEO-FREE: Participantes | Classplay,2
+Identificador de Competências Futuras,2
+Identificação de Lacunas em Políticas Internas,2
+Inscrições manuais | Classplay,2
+JurisPrudentIA - Direito para Advogados e Juristas,2
+MINI-IMAGEMVIDEO: Playlist: Conteúdos Extras | Classplay,2
+MINI-PROMPTS: Conteúdos adicionais para você aprender ainda mais! | Classplay,2
+Marketing Briefing BOT,2
+Melhorias para Plano de Compliance contra Fraudes,2
+Memorando Jurídico sobre Cláusulas Abusivas em Planos de Telefonia,2
+Mensagem Explicativa sobre Sentença Judicial Favorável,2
+Minuta de Contestação para Processo de Indenização por Negativa Indevida de Plano de Saúde,2
+Minuta de Petição Inicial para Revisão de Pensão Alimentícia (1),2
+Miro,2
+Modificar perfil: Acylino do Amaral Mariano Junior | | Classplay,2
+MundoAgents : Logs: Página 2 | Classplay,2
+MundoAgents : Participantes | Classplay,2
+MundoAgents | Classplay,2
+Nenhuma mensagem | Classplay,2
+Novo AI Prompts | PROMPTSFREE | Classplay,2
+Novo Área de texto e mídia | BRASASJOR.0925T1 | Classplay,2
+Novo Área de texto e mídia | TEMPLO2FR.0125T1 | Classplay,2
+OPMKT-FREE: Participantes | Classplay,2
+Parametrização de local | Local | Administração | Classplay,2
+Parte 2,2
+Permissões em AI Prompts: Prompts | Classplay,2
+Permissões em Curso: Engenharia de Prompts | Classplay,2
+Permissões em Curso: Prompts | Classplay,2
+Planejador Estratégico,2
+Planejamento de Sucessão,2
+Planos de aprendizagem | Classplay,2
+Plugins check | Classplay,2
+Preferências de notificação | Classplay,2
+Professor Marketing,2
+Reconstrutor Visual,2
+Redator de E-mail Informativo para Etapas de Seleção,2
+Registration | Administration | Classplay,2
+Relatório do usuário | Biblioteca de Prompts | Classplay,2
+Relatório do usuário | Introdução à IA Generativa | Classplay,2
+Relatório do usuário | Onboarding de Professores | Classplay,2
+Relatório do usuário | Podcasts | Classplay,2
+Relatório do usuário | Prompts | Classplay,2
+Seção: Nova subseção | 🔒 IA + Branding | Classplay,2
+Seção: Seção 1 | Modelos de IA | Classplay,2
+Seção: Seção 3 | 🔒 IA + Branding | Classplay,2
+Sumarização de Informações em Tópicos,2
+TEMPLO.FCA: Apresentação Aula 3 - Módulo 2 | Classplay,2
+Upgrading to new version | Moodle 5.0 (Build: 20250414) | Classplay,2
+Yuri Amorim: Perfil público | Classplay,2
+1. Introdução à IA Generativa,1
+2: Otimizar a Eficiência Operacional e Automação de Processos,1
+3. Criação de Assistentes IA para Advogados,1
+3: Escalar o Impacto e Qualidade da Experiência Educacional,1
+5. Casos de Uso com Imagens,1
+"AI PDF Drive: Chat, Create, Organize",1
+AJAX e Javascript | Aparência | Administração | Classplay,1
+Acesso ao site | Classplay,1
+Adaptador de Conteúdo de Treinamento,1
+Adobe Express,1
+Advogado Brasil GPT,1
+Advogado Trabalhista,1
+Affiliate Marketing Guide,1
+Agatha Maranhão: Perfil público | Classplay,1
+Agente Generativo: Perfil pessoal: Agatha Maranhão | Classplay,1
+Agente Generativo: Perfil pessoal: Antonio Roberto Rodante | Classplay,1
+Agente Generativo: Perfil pessoal: Guilherme Ribeiro | Classplay,1
+Agente Generativo: Perfil pessoal: Natalie Chamberlain | Classplay,1
+Agente de Recursos Humanos,1
+Algolia,1
+Ana Carolina Brandizzi: Perfil público | Classplay,1
+Analista de Dados de Absenteísmo,1
+Analista de Impacto da Automação na Força de Trabalho,1
+Analista de Resultados de Pesquisa de Clima,1
+Andre Gavazza: Perfil público | Classplay,1
+Anna Carolina Santana Corgozinho: Perfil público | Classplay,1
+Antonio Roberto Rodante: Perfil público | Classplay,1
+Análise de Competências,1
+Análise de Código de Conduta Empresarial x LGPD,1
+Análise de Dados,1
+Análise de Equidade Salarial,1
+Análise de Precedentes sobre Indenizações por Danos Morais em Relações de Consumo,1
+Apoio ao Bem-Estar Mental,1
+Aprimorador de Prompts,1
+Asana,1
+Assistente de RH,1
+Atividades do curso: Biblioteca de Agentes | Classplay,1
+Atividades do curso: FCA: Formação de Talentos | Classplay,1
+Atividades do curso: IA para Advogados | Classplay,1
+Atividades do curso: Masterclasses | Classplay,1
+Atividades do curso: Prompts | Classplay,1
+Atividades do curso: Webinars | Classplay,1
+Atividades do curso: 🔒 IA + Branding | Classplay,1
+Atividades do curso: 🔒 O Mundo dos Agents | Classplay,1
+Atualizador de Descrição de Cargo,1
+Atualizador de Documentos Normativos,1
+Atualizando para nova versão | Moodle 5.0 (Build: 20250414) | Classplay,1
+Automação,1
+Avaliador de Currículo com Relatório de Aderência,1
+Avaliação avançada | Classplay,1
+Avoma,1
+Ações em lote sobre usuários | Contas | Usuários | Administração | Classplay,1
+BASICOMKT-FREE: Participantes | Classplay,1
+BRASAS: Perfil pessoal: Ana Lucia Machado Carneiro | Classplay,1
+BRASASJOR.0925T1: Apresentação Aula 2 - Módulo 1 | Classplay,1
+BRASASJOR.0925T1: Playbook de Desafios - Módulo 1 | Classplay,1
+Backups | Relatórios | Administração | Classplay,1
+Biblioteca de Agentes: Perfil pessoal: Ana Lucia Machado Carneiro | Classplay,1
+Biblioteca de Agentes: Perfil pessoal: Anna Carolina Santana Corgozinho | Classplay,1
+Biblioteca de Agentes: Perfil pessoal: Iuly Francinne Macari de Lima | Classplay,1
+Biblioteca de Agentes: Perfil pessoal: Saullo Soares Santos | Classplay,1
+Biblioteca de Agentes: Perfil pessoal: Thais Regina de Souza Diniz | Classplay,1
+Biblioteca de Prompts: Perfil pessoal: Marcello Andrade | Classplay,1
+Biblioteca de Prompts: Perfil pessoal: Vincenzo Zandoná | Classplay,1
+Boost | Configurações de tema personalizado | Aparência | Administração | Classplay,1
+Camilla Magalhaes Silva: Perfil público | Classplay,1
+Campos personalizados de curso | Configurações padrão | Cursos | Administração | Classplay,1
+Cancelando AGENTS-FREE | Classplay,1
+Cancelando IAG-MKT-FREE | Classplay,1
+Cancelando MINI-BRANDING.FREE_1 | Classplay,1
+Cancelando TEMPLO2FR.0125T1 | Classplay,1
+Cancelando TEMPLOFRE.0125T1 | Classplay,1
+Canva,1
+Capcut,1
+Carlos Toledo: Perfil público | Classplay,1
+Classificador de Currículos por Competências e Experiência,1
+Classplay |,1
+Classplay | ...,1
+Classplay | Mapa da Plataforma,1
+Classplay: Preferência de idioma | Classplay,1
+Classplay: Preferências do calendário | Classplay,1
+Comercial,1
+Configurações de Certificado,1
+Configurações de Layout do Moodle,1
+Configurações de mochila | Classplay,1
+Configurações gerais | Notas | Administração | Classplay,1
+Contas de pagamento | Pagamentos | Administração | Classplay,1
+Contas | Usuários | Administração | Classplay,1
+Content Marketing Plan Builder,1
+Conteúdo,1
+Contrata.Al,1
+Contrato de Prestação de Serviços de Consultoria Empresarial com Adequação,1
+Copy AI,1
+Copywriting de Anúncio de Produto,1
+Criador de Cenário para Simulação em RV,1
+Criador de Convite para Eventos,1
+Criador de Módulo de Microlearning,1
+Criador de Newsletter Personalizada,1
+Criador de Teste Adaptativo de Competências,1
+Criador de Teste de Múltipla Escolha para Habilidades,1
+Criação de Cursos e Inserção de Conteúdo,1
+Criação de Personas de Funcionários,1
+Criação de Políticas de RH,1
+Curso: IA Generativa no Marketing Digital 🔒 | Classplay,1
+Curso: O Mundo dos Agents 🔒 | Classplay,1
+Curso: 🔒 O Básico da IAGen no Marketing Digital | Classplay,1
+Cursos Classplay: Carregar cursos | Classplay,1
+Customização de Treinamentos,1
+DANNEMANNIA .0225T1: Aula 1: Fundamentos da IA Generativa no Direito | Classplay,1
+DANNEMANNIA .0225T1: Desafio Prático 3: Escolha uma atividade e estimule seu aprendizado! | Classplay,1
+DeBriefing de Projeto,1
+Desenvolvedor de Campanha de Engajamento Interno,1
+Desenvolvedor de Estudo de Caso para Avaliação de Competências,1
+Duo: Estudos de Línguas,1
+E-mail Didático sobre Revisão de Pensão Alimentícia,1
+EBOOKS: 6 Prompts para Aumentar a Produtividade da Equipe de Marketing | Classplay,1
+EBOOKS: ChatGPT Bible | Classplay,1
+EBOOKS: ChatGPT Multi-Plugin | Classplay,1
+EBOOKS: Como Usar o ChatGPT e Python para Construir um Gráfico de Conhecimento | Classplay,1
+EBOOKS: Como Usar o ChatGPT para Converter Texto em Uma Apresentação do PowerPoint | Classplay,1
+EBOOKS: Introduction to Algorithmic Marketing | Classplay,1
+EBOOKS: O Guia Completo do Claude AI: Revolucione a Forma Como Você Trabalha | Classplay,1
+EBOOKS: Os 6 Plugins que Mudarão Como Usar o ChatGPT | Classplay,1
+EBOOKS: Supercharge Your Research Productivity with ChatGPT | Classplay,1
+EBOOKS: The Art of Asking ChatGPT for High-Quality Answers | Classplay,1
+EBOOKS: Usos Essenciais de IAG para Times de Marketing | Classplay,1
+EBOOKS: Web3 Marketing: A Handbook for the Next Internet Revolution | Classplay,1
+Eder Antonio Milani Bernardes: Perfil público | Classplay,1
+Editando o relatório do avaliador | IA + Branding | Classplay,1
+Editando o relatório do avaliador | Introdução à IA Generativa | Classplay,1
+Editando o relatório do avaliador | 🔒 IA + Branding | Classplay,1
+Editar AI Agents: Agente Generativo | casos-uso | Classplay,1
+Editar AI Prompts: aaaaaaaaaaaaaaaaa | PROMPTSFREE | Classplay,1
+Editar Arquivo: Apresentação - Aulas 1 e 2 | LAPISRARO.0925T1 | Classplay,1
+Editar Arquivo: Apresentação Aula 3 | TEMPLO.FCA | Classplay,1
+Editar Arquivo: Apresentação aula 2/3 - módulo 1 | TEMPLO.FCA | Classplay,1
+Editar Arquivo: Apresentação aula 2/3/extra | TEMPLO.FCA | Classplay,1
+Editar Arquivo: Apresentação aula1 - módulo 2 | TEMPLO.FCA | Classplay,1
+Editar Arquivo: Aula 1: Fundamentos da IA Generativa no Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: Aula 2: Automação de Fluxos de Trabalho Jurídico com IA | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: Aula 2: Regulação e Aspectos Éticos da IA no Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: Criando seu Assistente IA - Parte 1 | MundoAgents | Classplay,1
+Editar Arquivo: Desafio Prático 2: Escolha uma atividade e estimule seu aprendizado! | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: O Ecossistema de Agents da OpenAI | MundoAgents | Classplay,1
+Editar Arquivo: Playlist de Estudos Módulo 1 | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: Playlist de Estudos Módulo 2 | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: Playlist de Estudos Módulo 3 | DANNEMANNIA .0225T1 | Classplay,1
+Editar Arquivo: eBook: ChatGPT + Inteligência Artificial Generativa | IAG-MKTDigital | Classplay,1
+Editar Fórum: Avisos do site | Classplay,1
+Editar Seção: . | Modelos de IA | Classplay,1
+Editar Seção: 1. Fundamentos e Desenvolvimento de Agents | O Mundo dos Agentes | Classplay,1
+Editar Seção: 2. Criando e Aperfeiçoando Agents | O Mundo dos Agentes | Classplay,1
+Editar Seção: 3. Aplicações de IAG no Marketing Digital | O Básico de IA Generativa no Marketing Digital | Classplay,1
+Editar Seção: Aula 1 - Introdução à IA Generativa e Modelos de Linguagem | FCA: Formação de Talentos | Classplay,1
+Editar Seção: Aula 3 - Casos de Uso em Educação e Projeto Prático | FCA: Formação de Talentos | Classplay,1
+Editar Seção: Aula “Aprendizado de Máquina – Conceitos-chave” com miniatura e ícone de cadeado. | Freemium Simulado | Classplay,1
+Editar Seção: Chat GPT | Modelos de IA | Classplay,1
+Editar Seção: Como integrar IA generativa ao seu site | Freemium Simulado 2 | Classplay,1
+Editar Seção: Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | 🔒 IA + Branding | Classplay,1
+Editar Seção: Introdução à Inteligência Artificial (Freemium) | Freemium Simulado | Classplay,1
+Editar Seção: Módulo 1 - Fundamentos e Desenvolvimento de Agentes | O Mundo dos Agentes | Classplay,1
+Editar Seção: Módulo 1 - Introdução à IA Generativa | IA para Advogados | Classplay,1
+Editar Seção: Módulo 1 | Introdução à IA Generativa | Classplay,1
+Editar Seção: Módulo 1 | O Básico de IA Generativa no Marketing Digital | Classplay,1
+Editar Seção: Módulo 2 - Criando e Aperfeiçoando Agentes | O Mundo dos Agentes | Classplay,1
+Editar Seção: Módulo 2 - Explorando as capacidades do ChatGPT | Análise de Dados | Classplay,1
+Editar Seção: Módulo 2 | Introdução à IA Generativa | Classplay,1
+Editar Seção: Módulo 2 | O Básico de IA Generativa no Marketing Digital | Classplay,1
+Editar Seção: Módulo 3 - Criação de Assistentes IA para Advogados | IA para Advogados | Classplay,1
+Editar Seção: Módulo 3 - Em Busca do Prompt Perfeito | Engenharia de Prompts | Classplay,1
+Editar Seção: Módulo 3 - Workflows de Agentes | O Mundo dos Agentes | Classplay,1
+Editar Seção: Módulo 4 - Agentes Avançados: Integração com Ferramentas Externas | O Mundo dos Agentes | Classplay,1
+Editar Seção: Módulo 4 - Personalização de Estratégias com IA Generativa | O Básico de IA Generativa no Marketing Digital | Classplay,1
+Editar Seção: Módulo 5 - Casos de Uso com Imagens | O Básico de IA Generativa no Marketing Digital | Classplay,1
+"Editar Seção: Módulo 5 - Integração, Aplicação e Casos de Sucesso | O Mundo dos Agentes | Classplay",1
+Editar Seção: Nova subseção | O Mundo dos Agentes | Classplay,1
+Editar Seção: Nova subseção | 🔒 IA + Branding | Classplay,1
+Editar Seção: Se Preparando para a IA: Habilidades Necessárias | IA para Advogados | Classplay,1
+Editar Seção: Seção 1 | 🔒 IA + Branding | Classplay,1
+Editar Seção: Slides: O Ecossistema de Agents da OpenAI | O Mundo dos Agentes | Classplay,1
+Editar Seção: TESTE 3 | 🔒 IA + Branding | Classplay,1
+Editar Seção: | Modelos de IA | Classplay,1
+Editar Seção: 🔒 Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | 🔒 IA + Branding | Classplay,1
+Editar curso: Teste Gabi e Vincenzo | Classplay,1
+Editar curso: eBooks | Classplay,1
+Editar seção: 1. Fundamentos e Desenvolvimento de Agents | MundoAgents | Classplay,1
+Editar seção: 2. Criando e Aperfeiçoando Agents | MundoAgents Freemium | Classplay,1
+Editar seção: 2. Engenharia de Prompts | IAG-MKTDigital | Classplay,1
+Editar seção: 3. Aplicações de IAG no Marketing Digital | IAG-MKTDigital | Classplay,1
+Editar seção: Aula 1 | TEMPLO2FR.0125T1 | Classplay,1
+Editar seção: Aula 3 - Casos de Uso em Educação e Projeto Prático | TEMPLO.FCA | Classplay,1
+Editar seção: Aula “Aprendizado de Máquina – Conceitos-chave” com miniatura e ícone de cadeado. | TEMPLOFRE.0125T1 | Classplay,1
+Editar seção: Brainstorm de Marketing com ChatGPT | OPMARKETING | Classplay,1
+Editar seção: Chat GPT | LLMS | Classplay,1
+Editar seção: Clique no botão para acessar | LLMS | Classplay,1
+Editar seção: Como usar o Advanced Data Analysis do ChatGPT para analisar dados em planilhas | MINI-DADOS | Classplay,1
+Editar seção: Descubra o Mundo dos Agents! | AGENTS-FREE | Classplay,1
+Editar seção: Descubra o Mundo dos Agents! | MundoAgents Freemium | Classplay,1
+Editar seção: Descubra o Mundo dos Agents! | MundoAgents | Classplay,1
+Editar seção: Engenharia de Prompts | IntroIAG | Classplay,1
+Editar seção: Entenda como a IA Generativa impacta o marketing e explore os principais modelos de linguagem e ferramentas de texto. | BASICOMKT-FREE | Classplay,1
+Editar seção: Entenda como a IA Generativa impacta o marketing e explore os principais modelos de linguagem e ferramentas de texto. | MINI-BASICOMKT-FREE | Classplay,1
+Editar seção: Introdução à Inteligência Artificial (Freemium) | TEMPLOFRE.0125T1 | Classplay,1
+Editar seção: MÓDULO 1 - Texto e IA Generativa | TEMPLO.FCA | Classplay,1
+Editar seção: Módulo 1 - Introdução à IA Generativa | IA-Advogados | Classplay,1
+Editar seção: Módulo 1 | IAG-MKTDigital | Classplay,1
+Editar seção: Módulo 2 - Criando e Aperfeiçoando Agentes | MundoAgents | Classplay,1
+Editar seção: Módulo 2 - Explorando as capacidades do ChatGPT | MINI-DADOS | Classplay,1
+Editar seção: Módulo 3 - Criação de Assistentes IA para Advogados | IA-Advogados | Classplay,1
+Editar seção: Módulo 3 - Em Busca do Prompt Perfeito | MINI-PROMPTS | Classplay,1
+Editar seção: Módulo 3 - Workflows de Agentes | MundoAgents | Classplay,1
+Editar seção: Módulo 4 - Agentes Avançados: Integração com Ferramentas Externas | MundoAgents | Classplay,1
+Editar seção: Módulo 4 - Personalização de Estratégias com IA Generativa | IAG-MKTDigital | Classplay,1
+Editar seção: Módulo 5 - Casos de Uso com Imagens | IAG-MKTDigital | Classplay,1
+"Editar seção: Módulo 5 - Integração, Aplicação e Casos de Sucesso | MundoAgents | Classplay",1
+Editar seção: Nossas boas-vindas ao curso! | BASICOMKT-FREE | Classplay,1
+Editar seção: Nossas boas-vindas ao curso! | IAADV-FREE | Classplay,1
+Editar seção: Nossas boas-vindas ao curso! | IAGMKT-FREE | Classplay,1
+Editar seção: Nossas boas-vindas ao curso! | IMGMVIDEO-FREE | Classplay,1
+Editar seção: Nossas boas-vindas ao curso! | IntroIAG | Classplay,1
+Editar seção: Nova subseção | MundoAgents | Classplay,1
+Editar seção: Se Preparando para a IA: Habilidades Necessárias | IA-Advogados | Classplay,1
+Editar seção: Seção 1 | MundoAgents Freemium | Classplay,1
+Editar seção: Seção 2 | LLMS | Classplay,1
+Editar seção: Site | Classplay | Classplay,1
+Editar seção: TESTE 3 | MINI.BRANDING-FREE | Classplay,1
+Editar seção: Use ferramentas de IA para produzir imagens e vídeos do zero. | MINI-IMAGEMVIDEO-FREE_1 | Classplay,1
+Editar seção: Workflow - Do Tom de Voz à Postagem. | MundoAgents | Classplay,1
+Editar Área de texto e mídia: A IA e o Futuro da Produtividade: Uma Visão Transformadora | IntroIAG | Classplay,1
+"Editar Área de texto e mídia: A IA é uma ferramenta poderosa para advogados, mas... | IA-Advogados | Classplay",1
+Editar Área de texto e mídia: Ampliando Horizontes: interagindo com agents nativos do Google Gemini | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Aplicando Framework de Agents | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Aplicando Framework de Agents | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: Aplicação: Como extrair o seu tom de voz e aplicar ao seu agente | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Aprenda a escolher a ferramenta certa para cada de... | MINI-BASICOMKT | Classplay,1
+Editar Área de texto e mídia: Aprenda como transformar dados brutos em insights ... | MINI-DADOS | Classplay,1
+"Editar Área de texto e mídia: Aprenda modelos de monetização, formas de atuação,... | MINI-BASICOMKT | Classplay",1
+Editar Área de texto e mídia: Aprendendo a aprender com o ChatGPT | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Aprofundando no Magic Design do Canva | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Assistentes de IA: O que é Open-Source e Close-Source | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Aula 1 - Fundamentos da IA Generativa no Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Aula 1 | TEMPLO.FCA | Classplay,1
+Editar Área de texto e mídia: Aula 1: Engenharia de Prompts e Personalização no Uso da IA | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Aula 1: Estratégias para Implementação da IA no Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Aula 1: IA na Produção e Revisão de Documentos Jurídicos | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Aula 2: Automação de Fluxos de Trabalho Jurídico com IA | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Aula 2: Ferramentas de IA Aplicadas ao Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Brainstorm de Marketing com ChatGPT | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Casos de Uso: O que os criativos no mundo estão elaborando com AI | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Como a IA Generativa está revolucionando o mundo do marketing | IAG-MKTDigital | Classplay,1
+"Editar Área de texto e mídia: Como a IA pode ajudar a criar textos, imagens e processar dados | IAG-MKTDigital | Classplay",1
+"Editar Área de texto e mídia: Como a IA pode ajudar a criar textos, imagens e processar dados | IAG-MKTDigital. Freemium | Classplay",1
+Editar Área de texto e mídia: Como a IA pode ajudar a fazer as principais atividades do marketing digital | MINI-BASICOMKT | Classplay,1
+Editar Área de texto e mídia: Como estudar? | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: Como funciona a interface do ChatGPT? | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Como utilizar You.com e Perplexity para pesquisas? | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Conclusão: Tendências e Futuro da IA no Direito | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Conexão Avançada: Integração de Agents com o seu Gmail | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Conhecendo o Zapier e suas múltiplas integrações e automatizações | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Conheça as técnicas existentes | MINI-IMAGEMVIDEO | Classplay,1
+"Editar Área de texto e mídia: Contexto, Personas e System Roles em prompts | IAG-MKTDigital. Freemium | Classplay",1
+Editar Área de texto e mídia: Criando Apresentações em Vídeo utilizando AI | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | MINI-BRANDING | Classplay,1
+Editar Área de texto e mídia: Criando grades de conteúdo e planejamento de campanha com IA | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Criando linhas editoriais e Mensagens Centrais de campanha com IA | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Descubra como a IA generativa está remodelando o u... | MINI-BASICOMKT | Classplay,1
+Editar Área de texto e mídia: Descubra o Mundo dos Agents! | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: Descubra o que você vai encontrar nos 5 módulos do... | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: Desenvolva estratégias personalizadas com IA Generativa | OPMARKETING | Classplay,1
+"Editar Área de texto e mídia: Desenvolvimento de Assistentes de IA para Tarefas Jurídicas Específicas: Criando seu GPT, primeiros passos | IA-Advogados | Classplay",1
+Editar Área de texto e mídia: Design de Apresentações em Segundos: IA como Sua Nova Ferramenta de Design | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Desvendando os Mistérios da IA Generativa - Parte 2 | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Em Busca do Prompt Perfeito | MINI-PROMPTS | Classplay,1
+Editar Área de texto e mídia: Estilos e Parâmetros em Imagens | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Estratégias em Engenharia de Prompts: O que você precisa saber | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Estudos de caso: Ferramentas de automatização de Agents | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Estudos de caso: Tendências de futuro no universo dos Agents | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Evoluindo Seu Agent: Framework de Criação de Agents | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Evoluindo Seu Agent: Integrando com o seu Google Agenda (Parte 1) | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Evoluindo Seu Agent: Integrando com o seu Google Agenda (Parte 2) | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Evoluindo Seu Agente: Integrando com o seu Google Agenda - Parte 1 | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Evoluindo Seu Agente: Integrando com o seu Google Agenda - Parte 2 | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Execução de IA: Práticas Seguras e Privadas | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Explore como empresas renomadas estão implementand... | MINI-BRANDING | Classplay,1
+Editar Área de texto e mídia: Explore ferramentas de geração de imagem do mercado | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Ferramentas de IA para Advogados: Análise de documentação | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Ferramentas de IA: Introdução e Visão Geral | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: GPT Store | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Gemini e Google AI Studio | IntroIAG | Classplay,1
+"Editar Área de texto e mídia: Gerando Posts a Partir de Imagens, Memes, Trends e Links com Bing | MINI-IMAGEMVIDEO | Classplay",1
+Editar Área de texto e mídia: Gerando imagens a partir de texto | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Gerando para Social Media | MINI-IMAGEMVIDEO | Classplay,1
+"Editar Área de texto e mídia: Gerando posts a partir de imagens, memes e trends com Bing | IAG-MKTDigital | Classplay",1
+Editar Área de texto e mídia: Geração de Vídeos a Partir de Textos | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Gerenciamento de Tarefas: Automação e Eficiência | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Hora de começar! | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Hora de começar! | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: IA e o Futuro do Direito: O que esperar? | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: IA em Due Diligence: Práticas Eficazes | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: IA no Comando: Revolucionando o Gerenciamento de Projetos | IntroIAG | Classplay,1
+"Editar Área de texto e mídia: IA, Criatividade e Inovação | IntroIAG | Classplay",1
+Editar Área de texto e mídia: Integração de Agentes | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Integração de Ferramentas: Maximizando a Eficiência | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Introdução à IA Generativa e Modelos de Linguagem | TEMPLO.FCA | Classplay,1
+Editar Área de texto e mídia: LLMs Decifrados: A Ciência por Trás dos Modelos de Texto | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Masterclass: Introdução à Inteligência Artificial Generativa | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Materiais complementares | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: Melhorando a Pesquisa: Ferramentas Inteligentes | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Mensagem do professor Caio sobre este conteúdo. | IA-Advogados | Classplay,1
+"Editar Área de texto e mídia: Meta Prompts e Prompts Recursivos (COT, TOT) | MINI-PROMPTS | Classplay",1
+Editar Área de texto e mídia: MidJourney: Explore ferramentas de geração de imagem do mercado | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 1 | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 2 | AGENTS-FREEMIUM | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 2 | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent - Parte 2 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agent | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agente - Parte 1 | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Construindo Seu Primeiro Agente - Parte 2 | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Evoluindo Seu Agente - Parte 3 | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Mãos à Obra: Evoluindo Seu Agente | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Nossas boas-vindas ao curso! | IntroIAG | Classplay,1
+Editar Área de texto e mídia: NotebookLM - RAG: Como conversar com seus documentos | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: O que são Workflows de Agentes e quando usá-los Ex... | MundoAgents | Classplay,1
+Editar Área de texto e mídia: O que é IA Generativa? | MINI-BASICOMKT | Classplay,1
+"Editar Área de texto e mídia: Os diferentes motores de texto na IA: Perplexity, BING, GPT, BARD | IAG-MKTDigital | Classplay",1
+"Editar Área de texto e mídia: Os diferentes motores de texto na IA: Perplexity, BING, GPT, BARD | IAG-MKTDigital. Freemium | Classplay",1
+Editar Área de texto e mídia: Parte 2: Prompts Avançados e Recursivos | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Parte 3: Personas e System Roles | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Parte I: Fundamentos e Princípios | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Personalizando seu Agente | MundoAgents | Classplay,1
+Editar Área de texto e mídia: Personas e System Roles | IntroIAG | Classplay,1
+Editar Área de texto e mídia: Produtividade com IA: Casos de Uso e Análise Efeitos | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: Prompts Avançados e Contexto | MINI-PROMPTS | Classplay,1
+Editar Área de texto e mídia: Q&A - IA Generativa e Regulação Jurídica | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Q&A: Ferramentas e Estratégias com IA no Direito | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Q&A: IA na Automação Jurídica | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: Quer acessar esse curso e aprender tudo sobre os a... | AGENTS-FREE | Classplay,1
+"Editar Área de texto e mídia: Revisão, desdobramento e versionamento de textos, posts, e-mails | OPMARKETING | Classplay",1
+Editar Área de texto e mídia: Se Preparando para a IA: Habilidades Necessárias | IA-Advogados | Classplay,1
+Editar Área de texto e mídia: Tratamento e modificação de imagens com Adobe Firefly | MINI-IMAGEMVIDEO | Classplay,1
+Editar Área de texto e mídia: Usando IA Na aula de hoje: desafios e soluções no ... | TEMPLO.FCA | Classplay,1
+Editar Área de texto e mídia: Uso de IA em equipes jurídicas | IA-Advogados | Classplay,1
+"Editar Área de texto e mídia: Utilize IA para criar conteúdos, segmentar mídia e... | OPMKT-FREE | Classplay",1
+"Editar Área de texto e mídia: Veja o recado que o Caio, nosso professor, deixou para você. | IA-Advogados | Classplay",1
+Editar Área de texto e mídia: Workflow para extração de cronograma | IAG-MKTDigital | Classplay,1
+Editar Área de texto e mídia: [DANNEMANN] Masterclass: Transformação Digital no Direito com IA Generativa | DANNEMANNIA .0225T1 | Classplay,1
+Editar Área de texto e mídia: aaaaa | TEMPLO2FR.0125T1 | Classplay,1
+Editar Área de texto e mídia: https://www.youtube.com/watch?v=dQw4w9WgXcQ | TEMPLOFRE.0125T1 | Classplay,1
+Editar Área de texto e mídia: label442 | TEMPLO2FR.0125T1 | Classplay,1
+Editar Área de texto e mídia: label447 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label449 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label450 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label451 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label452 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label453 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label454 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label455 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label456 | IAG-MKTDigital. Freemium | Classplay,1
+Editar Área de texto e mídia: label487 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label488 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label489 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label490 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label492 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label494 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label495 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label496 | MundoAgents Freemium | Classplay,1
+Editar Área de texto e mídia: label519 | OPMKT-FREE | Classplay,1
+Editar Área de texto e mídia: label520 | OPMKT-FREE | Classplay,1
+Eduardo Quintiliano: Perfil público | Classplay,1
+Elaborador de Instruções Detalhadas para Processos Seletivos,1
+Elaborador de Plano de Desenvolvimento Individual (PDI),1
+Emblemas | Classplay,1
+Engenharia de Prompts,1
+Engenheiro de Processos,1
+Especialista em Triagem de Currículos,1
+Estratégia Processual para Acelerar a Execução de Sentenças,1
+Excluir AGENTS-FREE ? | Classplay,1
+Excluir IAG-MKT-FREE ? | Classplay,1
+Excluir MINI-BRANDING.FREE_1 ? | Classplay,1
+Excluir TEMPLO2FR.0125T1 ? | Classplay,1
+Excluir TEMPLOFRE.0125T1 ? | Classplay,1
+Explicação sobre Audiência de Instrução e Julgamento,1
+Explicação sobre Prescrição Intercorrente para Cliente Leigo,1
+Exploração de Inspiração para Arte e Design,1
+FCA,1
+GPT Elaboração de roteiro para sustentação oral,1
+GPT Revisor - Assistente de escrita jurídica,1
+GPT – Criação de minuta de contrato,1
+Gerador de Anúncios de Vaga Multiplataforma,1
+Gerador de Contrato de Trabalho,1
+Gerador de Descrição de Cargo,1
+Gerador de Feedback Construtivo para Candidato,1
+Gerador de Ideias para Eventos de Integração,1
+Gerador de Mensagem de Agradecimento Personalizada,1
+Gerador de Perguntas para Autoavaliação,1
+Gerador de Perguntas para Pesquisa de Clima,1
+Gerador de Plano de Desenvolvimento Individual (v.1),1
+Gerador de Resposta para E-mails de Colaboradores,1
+Gerador de Respostas para Dúvidas de Treinamento,1
+Gerador de Respostas para Solicitações de Colaboradores,1
+Gerador de Respostas sobre Políticas Internas,1
+Gerador de Script para Avaliação Comportamental,1
+Gerador de Termo de Confidencialidade,1
+Geração de Documentos de RH,1
+Geração de Insights para Liderança,1
+Geração de Planos de Desenvolvimento (v.2),1
+Geração de Relatórios de RH,1
+Gerenciar arquivos | Classplay,1
+Gerenciar blocos | Blocos | Plugins | Administração | Classplay,1
+Gerenciar tags | Aparência | Administração | Classplay,1
+HTML | Blocos | Plugins | Administração | Classplay,1
+HeadHunter,1
+Headhunter Al,1
+Headhunter Pro,1
+IAG-MKTDigital. Freemium: Participantes | Classplay,1
+IAG-MKTDigital: Personas e System Roles | Classplay,1
+IAG-MKTDigital: eBook: ChatGPT + Inteligência Artificial Generativa | Classplay,1
+Identificador de Competências Implícitas e Potencial em Currículos,1
+Identificador de Fatores de Turnover e Propositor de Ações de Retenção,1
+Identificador de Padrões em Avaliações de Desempenho,1
+Identificação de Doutrinas sobre o Princípio da Boa-fé Objetiva em Contratos de Consumo,1
+Identificação e Resumo de Alterações na Legislação Trabalhista sobre Teletrabalho,1
+Influencer Marketing GPT,1
+Informação sobre a versão atual | Classplay,1
+IntroIAG | Classplay,1
+IntroIAG: O Ecossistema da OpenAI | Classplay,1
+IntroIAG: Slides: O Ecossistema da OpenAI | Classplay,1
+Isabele dos Santos Mendes Pedrozo: Perfil público | Classplay,1
+Jose Carlos Mauricio da Rocha Filho: Perfil público | Classplay,1
+Julia Bessler: Perfil público | Classplay,1
+LLMS: Modelos de IA | Classplay,1
+LOGO,1
+Lista de eventos | Relatórios | Administração | Classplay,1
+Logs de tarefas | Tarefas | Servidor | Administração | Classplay,1
+Logs: Página 2 | Classplay,1
+MINI-BASICOMKT-FREE: Participantes | Classplay,1
+"MINI-BASICOMKT: Playlist: Introdução à IA generativa, casos de uso no marketing, ferramentas de texto e engenharia de prompts. | Classplay",1
+MINI-DADOS: Da preparação de dados até os Insights | Classplay,1
+MINI-DADOS: Técnicas Avançadas de Análise de Dados com ChatGPT | Classplay,1
+MINI-IMAGEMVIDEO | Classplay,1
+MINI-IMAGEMVIDEO: Slides: Imagens Generativas de IA | Classplay,1
+MINI-IMAGEMVIDEO: Slides: Material sobre versionamento de conteúdo com Canva. | Classplay,1
+Mapeamento de Competências Futuras,1
+Mapeamento de Jurisprudência Divergente sobre Demissão por Justa Causa,1
+Marcello Andrade: Blog | Classplay,1
+Marcello Andrade: Perfil público | Classplay,1
+Mariana Caldas: Perfil público | Classplay,1
+Mentor de RH,1
+Minuta de Ação de Obrigação de Fazer para Liberação de Tratamento Médico,1
+Modificar perfil: Nelson de Souza Altino | | Classplay,1
+Moodle Docs | Aparência | Administração | Classplay,1
+MundoAgents : Criando seu Assistente IA - Parte 1 | Classplay,1
+MundoAgents : O Ecossistema de Agents da OpenAI | Classplay,1
+MundoAgents Freemium: O Ecossistema de Agents da OpenAI | Classplay,1
+MundoAgents Freemium: Participantes | Classplay,1
+MÓDULO 3 - Agentes Inteligentes e Workflows Automatizados,1
+"MÓDULO 3 - Governança, Workflows e Estratégias de IA",1
+Módulo 1: Introdução à IAG,1
+Módulo 4: Workflows e Modelos de Teste,1
+Naiara Botelho Jardim: Perfil público | Classplay,1
+Nelson de Souza Altino: Perfil público | Classplay,1
+Novo Arquivo | MundoAgents Freemium | Classplay,1
+Novo Pacote SCORM | MINI.BRANDING-FREE | Classplay,1
+Novo Pacote SCORM | TEMPLOTEM.0725T1 | Classplay,1
+Novo URL | LLMS | Classplay,1
+Novo Área de texto e mídia | IAG-MKTDigital | Classplay,1
+Novo Área de texto e mídia | IAG-MKTDigital. Freemium | Classplay,1
+Novo Área de texto e mídia | LLMS | Classplay,1
+Novo Área de texto e mídia | OPMARKETING | Classplay,1
+OKRs do Classplay (2),1
+Onboarding Automatizado,1
+Orientador de Carreiras Internas,1
+Otimizador de Anúncio de Vaga para Diversidade,1
+PROMPTS | Classplay,1
+Papéis da página principal | Classplay,1
+Permissões em AI Agents: Agente Generativo | Classplay,1
+Permissões em Arquivo: Workflow - Do Tom de Voz à Postagem | Classplay,1
+Permissões em Curso: Masterclasses | Classplay,1
+Permissões em Curso: O Básico de IAGen no Marketing Digital | Classplay,1
+Permissões em Curso: 🔒 O Mundo dos Agents | Classplay,1
+Personalização de Benefícios,1
+PessoalGPT,1
+Planejador de Carreira para Cargo Específico,1
+Planejamento de Projetos com Cronograma Eficiente,1
+Plugins overview | Plugins | Administration | Classplay,1
+Previsor de Necessidade de Contratação,1
+Propositor de Ações de Melhoria de Engajamento,1
+RecBot - Al Recruitment Assistant,1
+Recomendador de Recursos de Aprendizagem,1
+Recomendações de Carreira,1
+Registrar com o Moodle.org | Administração | Classplay,1
+Relatório de notas | Introdução à IA Generativa | Classplay,1
+Relatório de notas | O Mundo dos Agentes | Classplay,1
+Relatório de notas | 🔒 O Mundo dos Agents | Classplay,1
+Relatório do usuário | Biblioteca de Agentes | Classplay,1
+Relatório do usuário | FCA: Formação de Talentos | Classplay,1
+Relatório do usuário | IA para Advogados | Classplay,1
+Relatório do usuário | Lápis Raro | Classplay,1
+Relatório do usuário | O Básico de IAGen no Marketing Digital | Classplay,1
+Relatório do usuário | Tutoriais de Ferramentas | Classplay,1
+Relatório do usuário | eBooks | Classplay,1
+Relatório geral - Naiara Botelho Jardim | Biblioteca de Prompts | Classplay,1
+Revisor de Artigos Científicos,1
+Ricardo Antonio Camargos: Perfil público | Classplay,1
+Roteiro de Vídeo,1
+Sabido Gente e Cultura,1
+Sair | Classplay,1
+Saullo Soares Santos: Perfil público | Classplay,1
+Seção: 2. Criando e Aperfeiçoando Agents | O Mundo dos Agentes | Classplay,1
+Seção: Clique no botão para acessar o Claude! | Modelos de IA | Classplay,1
+Seção: Clique no botão para acessar o Gemini! | Modelos de IA | Classplay,1
+Seção: Clique no botão para acessar | Modelos de IA | Classplay,1
+Seção: Como integrar IA generativa ao seu site | Freemium Simulado 2 | Classplay,1
+Seção: Evoluindo Seu Agente  | O Mundo dos Agentes | Classplay,1
+Seção: MODULO 2 - Aula “Aprendizado de Máquina – Conceitos-chave” com miniatura e ícone de cadeado. | Freemium Simulado | Classplay,1
+"Seção: Módulo 2 - Meta Prompts e Prompts Recursivos (COT, TOT) | Engenharia de Prompts | Classplay",1
+Seção: Módulo 3 - Criação de Assistentes IA para Advogados | IA para Advogados | Classplay,1
+Seção: Seção 3 | Modelos de IA | Classplay,1
+"Seção: Tom, Estilo, Personas e System Roles em prompts | IA + Branding | Classplay",1
+Seção: 🔒 Criando consistência de tom de voz e estilo para a sua marca com Custom Instructions | 🔒 IA + Branding | Classplay,1
+Simulação de Cenários de RH,1
+Sintetizador de Feedback de Clientes,1
+Talent Scout Extraordinaire,1
+Tech Interview Guru,1
+Time Management & Productivity Coach,1
+Trabalhe Conosco,1
+Tradutor de Imagens,1
+Tradutor de Material de Treinamento,1
+Treinador de Entrevistas Técnicas,1
+Turma Vibra - IA + Marketing,1
+Turmas Templo: Carregar cursos | Classplay,1
+Tutoriais de Ferramentas: Perfil pessoal: Ana Lucia Machado Carneiro | Classplay,1
+Tutoriais de Ferramentas: Perfil pessoal: Matheus Mascarenhas Franchini de Oliveira | Classplay,1
+Typeform,1
+Verificar permissões em Curso: Prompts | Classplay,1
+Verificar permissões em Página principal | Classplay,1
+Verificação de Contrato de Trabalho Temporário,1
+Verificação de plugins | Classplay,1
+Video GPT,1
+Vincenzo Freemium: Perfil público | Classplay,1
+Vincenzo Teste Freemium: Perfil público | Classplay,1
+Vitor Beira: Perfil público | Classplay,1
+WIX AI Website Builder,1
+[Template - Base],1
+aaaaaaaaaaaaaaaaa | Classplay,1
+casos-uso: Relatório de atividade | Classplay,1
+🔒 O Mundo dos Agents : Perfil pessoal: Vincenzo Teste Freemium | Classplay,1
+
+#  
+# Data de início: 20250607
+# Data de término: 20250904
+Nome do evento,Contagem de eventos
+page_view,17638
+user_engagement,11990
+scroll,6079
+session_start,2567
+form_start,2118
+form_submit,1522
+click,786
+first_visit,434
+video_progress,295
+video_start,263
+video_complete,51
+view_search_results,8
+file_download,1
+
+# Quais são os eventos principais com melhor performance?
+# Data de início: 20250607
+# Data de término: 20250904
+Nome do evento,Eventos principais
+
+
+# Qual é a origem do seu valor médio de 120 dias?
+# Data de início: 20250607
+# Data de término: 20250904
+Grupo principal de canais do primeiro usuário (Agrupamento de canais padrão),Valor médio de 120 dias
+
+
+# Quais são as diferenças entre as atividades nas suas plataformas?
+# Data de início: 20250607
+# Data de término: 20250904
+Plataforma,Eventos principais
