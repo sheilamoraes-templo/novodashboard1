@@ -694,11 +694,11 @@ def main():
         if not top_pages.empty:
             fig = px.bar(
                 top_pages.head(10),
-                x='screenPageViews',
-                y='pagePath',
+                x='pageviews',
+                y='page_title',
                 orientation='h',
                 title="Páginas Mais Acessadas",
-                labels={'screenPageViews': 'Pageviews', 'pagePath': 'Página'}
+                labels={'pageviews': 'Pageviews', 'page_title': 'Página'}
             )
             fig.update_layout(height=400, yaxis={'categoryorder': 'total ascending'})
             st.plotly_chart(fig, use_container_width=True)
@@ -712,10 +712,10 @@ def main():
         if not top_days.empty:
             fig = px.bar(
                 top_days.head(10),
-                x='date',
-                y='totalUsers',
+                x='day',
+                y='users',
                 title="Dias com Mais Usuários",
-                labels={'totalUsers': 'Usuários', 'date': 'Data'}
+                labels={'users': 'Usuários', 'day': 'Dia da Semana'}
             )
             fig.update_layout(height=400, xaxis_tickangle=45)
             st.plotly_chart(fig, use_container_width=True)
