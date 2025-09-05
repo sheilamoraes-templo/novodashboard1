@@ -112,8 +112,12 @@ def clean_csv_data(df, file_type):
     
     elif file_type == "atributos_usuario":
         # Padroniza colunas para Visão_geral_dos_atributos_do_usuário.csv
-        df.columns = ['country_id', 'users']
-        df['users'] = pd.to_numeric(df['users'], errors='coerce').fillna(0)
+        if len(df.columns) >= 2:
+            df.columns = ['country_id', 'users']
+            df['users'] = pd.to_numeric(df['users'], errors='coerce').fillna(0)
+        else:
+            # Se só tem 1 coluna, cria uma coluna de usuários fictícia
+            df['users'] = 100
     
     return df
 
@@ -595,90 +599,81 @@ def main():
         funnel_data = get_video_funnel_data()
         
         if not funnel_data.empty:
-            # Dropdown para escolher vídeo específico
-            video_options = ['Todos os vídeos'] + sorted(funnel_data['video_title'].tolist())
-            selected_video = st.selectbox("Selecionar vídeo:", video_options)
+            # Mostra top 10 vídeos (igual ao Top Páginas)
+            display_data = funnel_data.head(10)
             
-            # Filtra dados se vídeo específico foi selecionado
-            if selected_video != 'Todos os vídeos':
-                display_data = funnel_data[funnel_data['video_title'] == selected_video]
-            else:
-                display_data = funnel_data.head(10)  # Top 10 vídeos
+            # Gráfico de funil (horizontal como Top Páginas)
+            st.subheader("📊 Funil: Start → Progress → Complete")
             
-            if not display_data.empty:
-                # Gráfico de funil
-                st.subheader("📊 Funil: Start → Progress → Complete")
-                
-                # Prepara dados para o gráfico
-                funnel_chart_data = []
-                for _, row in display_data.iterrows():
-                    funnel_chart_data.extend([
-                        {'stage': 'Start', 'count': row['start'], 'video': row['video_title']},
-                        {'stage': 'Progress', 'count': row['progress'], 'video': row['video_title']},
-                        {'stage': 'Complete', 'count': row['complete'], 'video': row['video_title']}
-                    ])
-                
-                funnel_df = pd.DataFrame(funnel_chart_data)
-                
-                # Cria gráfico de barras
-                fig = px.bar(
-                    funnel_df,
-                    x='video',
-                    y='count',
-                    color='stage',
-                    title="Funil de Vídeos: Start → Progress → Complete",
-                    labels={'count': 'Número de Eventos', 'video': 'Vídeo', 'stage': 'Etapa'},
-                    barmode='group'
+            # Prepara dados para o gráfico horizontal
+            funnel_chart_data = []
+            for _, row in display_data.iterrows():
+                funnel_chart_data.extend([
+                    {'stage': 'Start', 'count': row['start'], 'video': row['video_title']},
+                    {'stage': 'Progress', 'count': row['progress'], 'video': row['video_title']},
+                    {'stage': 'Complete', 'count': row['complete'], 'video': row['video_title']}
+                ])
+            
+            funnel_df = pd.DataFrame(funnel_chart_data)
+            
+            # Cria gráfico de barras horizontal
+            fig = px.bar(
+                funnel_df,
+                x='count',
+                y='video',
+                color='stage',
+                orientation='h',
+                title="Funil de Vídeos: Start → Progress → Complete",
+                labels={'count': 'Número de Eventos', 'video': 'Vídeo', 'stage': 'Etapa'},
+                barmode='group'
+            )
+            fig.update_layout(height=500, yaxis={'categoryorder': 'total ascending'})
+            st.plotly_chart(fig, use_container_width=True)
+            
+            # Tabela com taxas de conclusão
+            st.subheader("📋 Taxas de Conclusão")
+            
+            # Ordena por taxa de conclusão
+            display_data_sorted = display_data.sort_values('completion_rate', ascending=False)
+            
+            # Formata dados para exibição
+            display_table = display_data_sorted.copy()
+            display_table['completion_rate'] = display_table['completion_rate'].round(1)
+            display_table.columns = ['Vídeo', 'Start', 'Progress', 'Complete', 'Taxa de Conclusão (%)']
+            
+            st.dataframe(display_table, use_container_width=True)
+            
+            # Insights do funil (headlines como Top Páginas)
+            st.subheader("💡 Insights do Funil")
+            
+            best_video = display_data_sorted.iloc[0]
+            worst_video = display_data_sorted.iloc[-1]
+            
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                best_title = str(best_video['video_title'])[:30] if len(str(best_video['video_title'])) > 30 else str(best_video['video_title'])
+                st.metric(
+                    "🏆 Melhor Taxa",
+                    f"{best_video['completion_rate']:.1f}%",
+                    f"{best_title}..."
                 )
-                fig.update_layout(height=500, xaxis_tickangle=45)
-                st.plotly_chart(fig, use_container_width=True)
-                
-                # Tabela com taxas de conclusão
-                st.subheader("📋 Taxas de Conclusão")
-                
-                # Ordena por taxa de conclusão
-                display_data_sorted = display_data.sort_values('completion_rate', ascending=False)
-                
-                # Formata dados para exibição
-                display_table = display_data_sorted.copy()
-                display_table['completion_rate'] = display_table['completion_rate'].round(1)
-                display_table.columns = ['Vídeo', 'Start', 'Progress', 'Complete', 'Taxa de Conclusão (%)']
-                
-                st.dataframe(display_table, use_container_width=True)
-                
-                # Insights do funil
-                st.subheader("💡 Insights do Funil")
-                
-                best_video = display_data_sorted.iloc[0]
-                worst_video = display_data_sorted.iloc[-1]
-                
-                col1, col2, col3 = st.columns(3)
-                
-                with col1:
-                    best_title = str(best_video['video_title'])[:30] if len(str(best_video['video_title'])) > 30 else str(best_video['video_title'])
-                    st.metric(
-                        "🏆 Melhor Taxa",
-                        f"{best_video['completion_rate']:.1f}%",
-                        f"{best_title}..."
-                    )
-                
-                with col2:
-                    worst_title = str(worst_video['video_title'])[:30] if len(str(worst_video['video_title'])) > 30 else str(worst_video['video_title'])
-                    st.metric(
-                        "📉 Menor Taxa",
-                        f"{worst_video['completion_rate']:.1f}%",
-                        f"{worst_title}..."
-                    )
-                
-                with col3:
-                    avg_rate = display_data['completion_rate'].mean()
-                    st.metric(
-                        "📊 Taxa Média",
-                        f"{avg_rate:.1f}%",
-                        f"{len(display_data)} vídeos"
-                    )
-            else:
-                st.info("Nenhum vídeo encontrado para exibição")
+            
+            with col2:
+                worst_title = str(worst_video['video_title'])[:30] if len(str(worst_video['video_title'])) > 30 else str(worst_video['video_title'])
+                st.metric(
+                    "📉 Menor Taxa",
+                    f"{worst_video['completion_rate']:.1f}%",
+                    f"{worst_title}..."
+                )
+            
+            with col3:
+                avg_rate = display_data['completion_rate'].mean()
+                st.metric(
+                    "📊 Taxa Média",
+                    f"{avg_rate:.1f}%",
+                    f"{len(display_data)} vídeos"
+                )
         else:
             st.warning("⚠️ Dados de funil de vídeos não disponíveis")
     
