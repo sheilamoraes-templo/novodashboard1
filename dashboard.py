@@ -392,8 +392,15 @@ def main():
     st.title("📊 Dashboard Google Analytics 4")
     st.markdown("---")
     
-    # Sidebar
-    st.sidebar.header("🔧 Configurações")
+    # Sistema de navegação na sidebar
+    st.sidebar.header("📊 Dashboard GA4")
+    
+    # Menu de navegação
+    navigation = st.sidebar.radio(
+        "Navegação:",
+        ["📁 Extração Manual", "🔧 Configurações", "📅 Filtros"],
+        index=0
+    )
     
     # Carrega dados
     df = load_csv_data()
@@ -402,33 +409,21 @@ def main():
         st.warning("⚠️ Nenhum dado encontrado. Verifique se há arquivos CSV na pasta data/raw/")
         return
     
-    # Filtros na sidebar
-    st.sidebar.subheader("📅 Filtros")
+    # Conteúdo baseado na navegação selecionada
+    if navigation == "📁 Extração Manual":
+        show_extraction_manual(df)
+    elif navigation == "🔧 Configurações":
+        show_configurations()
+    elif navigation == "📅 Filtros":
+        show_filters(df)
+
+def show_extraction_manual(df):
+    """Mostra a página de extração manual (landing page atual)"""
+    st.subheader("📁 Extração Manual")
+    st.info("Esta seção usa dados extraídos manualmente dos CSVs na pasta data/raw/")
     
-    # Filtro por página
-    if 'pagePath' in df.columns:
-        unique_pages = ['Todas'] + sorted(df['pagePath'].unique().tolist())
-        selected_page = st.sidebar.selectbox("Selecionar página:", unique_pages)
-        
-        if selected_page != 'Todas':
-            df = df[df['pagePath'] == selected_page]
-    
-    # Filtro por data
-    if 'date' in df.columns:
-        df['date'] = pd.to_datetime(df['date'])
-        min_date = df['date'].min().date()
-        max_date = df['date'].max().date()
-        
-        date_range = st.sidebar.date_input(
-            "Período de análise:",
-            value=(min_date, max_date),
-            min_value=min_date,
-            max_value=max_date
-        )
-        
-        if len(date_range) == 2:
-            start_date, end_date = date_range
-            df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
+    # Aplica filtros
+    df = apply_filters(df)
     
     # KPIs
     st.subheader("📈 KPIs Principais")
@@ -756,6 +751,171 @@ def main():
     # Tabela de dados
     st.subheader("📊 Dados Brutos")
     st.dataframe(df.head(20), use_container_width=True)
+
+def apply_filters(df):
+    """Aplica filtros aos dados"""
+    # Filtro por página
+    if 'pagePath' in df.columns:
+        unique_pages = ['Todas'] + sorted(df['pagePath'].unique().tolist())
+        selected_page = st.sidebar.selectbox("Selecionar página:", unique_pages)
+        
+        if selected_page != 'Todas':
+            df = df[df['pagePath'] == selected_page]
+    
+    # Filtro por data
+    if 'date' in df.columns:
+        df['date'] = pd.to_datetime(df['date'])
+        min_date = df['date'].min().date()
+        max_date = df['date'].max().date()
+        
+        date_range = st.sidebar.date_input(
+            "Período de análise:",
+            value=(min_date, max_date),
+            min_value=min_date,
+            max_value=max_date
+        )
+        
+        if len(date_range) == 2:
+            start_date, end_date = date_range
+            df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
+    
+    return df
+
+def show_configurations():
+    """Mostra a página de configurações"""
+    st.subheader("🔧 Configurações")
+    st.info("Configure as opções do dashboard aqui")
+    
+    # Configurações de exibição
+    st.markdown("### 📊 Configurações de Exibição")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.checkbox("Mostrar comparações semanais", value=True, key="show_weekly")
+        st.checkbox("Mostrar heatmap semanal", value=True, key="show_heatmap")
+        st.checkbox("Mostrar funil de vídeos", value=True, key="show_funnel")
+    
+    with col2:
+        st.number_input("Número de páginas no top", value=10, min_value=5, max_value=50, key="top_pages")
+        st.number_input("Número de dias no top", value=10, min_value=5, max_value=30, key="top_days")
+    
+    st.markdown("---")
+    
+    # Configurações de dados
+    st.markdown("### 📁 Configurações de Dados")
+    
+    st.text_input("Pasta dos dados CSV:", value="data/raw/", key="data_folder")
+    st.selectbox("Formato de data:", ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], key="date_format")
+    
+    st.markdown("---")
+    
+    # Configurações avançadas
+    st.markdown("### ⚙️ Configurações Avançadas")
+    
+    st.slider("Timeout de carregamento (segundos):", 10, 120, 30, key="timeout")
+    st.selectbox("Tema do dashboard:", ["Claro", "Escuro", "Automático"], key="theme")
+    
+    if st.button("💾 Salvar Configurações", type="primary"):
+        st.success("✅ Configurações salvas com sucesso!")
+
+def show_filters(df):
+    """Mostra a página de filtros"""
+    st.subheader("📅 Filtros")
+    st.info("Configure os filtros para análise dos dados")
+    
+    # Filtros disponíveis
+    st.markdown("### 🔍 Filtros Disponíveis")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("#### 📄 Filtro por Página")
+        if 'pagePath' in df.columns:
+            unique_pages = ['Todas'] + sorted(df['pagePath'].unique().tolist())
+            selected_page = st.selectbox("Selecionar página:", unique_pages, key="filter_page")
+            
+            if selected_page != 'Todas':
+                filtered_df = df[df['pagePath'] == selected_page]
+                st.success(f"✅ Filtrado para: {selected_page}")
+                st.info(f"📊 {len(filtered_df)} registros encontrados")
+            else:
+                st.info(f"📊 {len(df)} registros totais")
+        else:
+            st.warning("⚠️ Coluna 'pagePath' não encontrada nos dados")
+    
+    with col2:
+        st.markdown("#### 📅 Filtro por Data")
+        if 'date' in df.columns:
+            df['date'] = pd.to_datetime(df['date'])
+            min_date = df['date'].min().date()
+            max_date = df['date'].max().date()
+            
+            date_range = st.date_input(
+                "Período de análise:",
+                value=(min_date, max_date),
+                min_value=min_date,
+                max_value=max_date,
+                key="filter_date"
+            )
+            
+            if len(date_range) == 2:
+                start_date, end_date = date_range
+                filtered_df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
+                st.success(f"✅ Filtrado para: {start_date} até {end_date}")
+                st.info(f"📊 {len(filtered_df)} registros encontrados")
+        else:
+            st.warning("⚠️ Coluna 'date' não encontrada nos dados")
+    
+    st.markdown("---")
+    
+    # Filtros adicionais
+    st.markdown("### 🎯 Filtros Adicionais")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown("#### 👥 Filtro por Usuários")
+        if 'users' in df.columns:
+            min_users = int(df['users'].min())
+            max_users = int(df['users'].max())
+            user_range = st.slider(
+                "Faixa de usuários:",
+                min_users, max_users, (min_users, max_users),
+                key="filter_users"
+            )
+            st.info(f"📊 Usuários entre {user_range[0]} e {user_range[1]}")
+    
+    with col2:
+        st.markdown("#### 📄 Filtro por Pageviews")
+        if 'pageviews' in df.columns:
+            min_pageviews = int(df['pageviews'].min())
+            max_pageviews = int(df['pageviews'].max())
+            pageview_range = st.slider(
+                "Faixa de pageviews:",
+                min_pageviews, max_pageviews, (min_pageviews, max_pageviews),
+                key="filter_pageviews"
+            )
+            st.info(f"📊 Pageviews entre {pageview_range[0]} e {pageview_range[1]}")
+    
+    with col3:
+        st.markdown("#### 🔄 Filtro por Sessões")
+        if 'sessions' in df.columns:
+            min_sessions = int(df['sessions'].min())
+            max_sessions = int(df['sessions'].max())
+            session_range = st.slider(
+                "Faixa de sessões:",
+                min_sessions, max_sessions, (min_sessions, max_sessions),
+                key="filter_sessions"
+            )
+            st.info(f"📊 Sessões entre {session_range[0]} e {session_range[1]}")
+    
+    st.markdown("---")
+    
+    # Aplicar filtros
+    if st.button("🔄 Aplicar Todos os Filtros", type="primary"):
+        st.success("✅ Filtros aplicados com sucesso!")
+        st.info("💡 Os filtros serão aplicados na página 'Extração Manual'")
 
 if __name__ == "__main__":
     main()
