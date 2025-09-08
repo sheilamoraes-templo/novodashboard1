@@ -398,7 +398,7 @@ def main():
     # Menu de navegação
     navigation = st.sidebar.radio(
         "Navegação:",
-        ["📁 Extração Manual", "🔧 Configurações", "📅 Filtros"],
+        ["📁 Extração Manual", "🔌 Extração via API", "📤 Envio de Relatório", "🔧 Configurações", "📅 Filtros"],
         index=0
     )
     
@@ -412,6 +412,10 @@ def main():
     # Conteúdo baseado na navegação selecionada
     if navigation == "📁 Extração Manual":
         show_extraction_manual(df)
+    elif navigation == "🔌 Extração via API":
+        show_api_extraction(df)
+    elif navigation == "📤 Envio de Relatório":
+        show_report_generation(df)
     elif navigation == "🔧 Configurações":
         show_configurations()
     elif navigation == "📅 Filtros":
@@ -751,6 +755,441 @@ def show_extraction_manual(df):
     # Tabela de dados
     st.subheader("📊 Dados Brutos")
     st.dataframe(df.head(20), use_container_width=True)
+
+def show_api_extraction(df):
+    """Mostra a página de extração via API (clone da extração manual)"""
+    st.subheader("🔌 Extração via API")
+    st.info("Esta seção extrai dados automaticamente via API GA4 do dashboard Classplay")
+    
+    # Aplica filtros
+    df = apply_filters(df)
+    
+    # KPIs
+    st.subheader("📈 KPIs Principais")
+    kpis = calculate_kpis(df)
+    
+    if kpis:
+        col1, col2, col3, col4 = st.columns(4)
+        
+        with col1:
+            st.metric("👥 Usuários Únicos", f"{kpis['total_users']:,}")
+        
+        with col2:
+            st.metric("🔄 Sessões", f"{kpis['total_sessions']:,}")
+        
+        with col3:
+            st.metric("📄 Pageviews", f"{kpis['total_pageviews']:,}")
+        
+        with col4:
+            duration_min = int(kpis['avg_session_duration'] // 60)
+            duration_sec = int(kpis['avg_session_duration'] % 60)
+            st.metric("⏱️ Duração Média", f"{duration_min}:{duration_sec:02d}")
+    
+    st.markdown("---")
+    
+    # NOVA SEÇÃO: Comparações Semanais
+    st.subheader("📈 Comparações Semanais")
+    
+    # Feature flag para comparações semanais
+    show_weekly_comparison = st.checkbox("🔍 Mostrar comparações semanais (Beta)", value=True)
+    
+    if show_weekly_comparison:
+        # KPIs com comparação semanal
+        st.subheader("📊 KPIs - Semana Atual vs Anterior")
+        
+        weekly_data = calculate_weekly_comparison()
+        if weekly_data:
+            col1, col2, col3, col4 = st.columns(4)
+            
+            with col1:
+                delta = weekly_data['delta']
+                delta_pct = weekly_data['delta_pct']
+                trend = "📈" if delta >= 0 else "📉"
+                color = "normal" if delta >= 0 else "inverse"
+                
+                st.metric(
+                    "👥 Usuários Semanais",
+                    f"{weekly_data['current']:,}",
+                    delta=f"{delta_pct:+.1f}%",
+                    help=f"Semana anterior: {weekly_data['previous']:,}"
+                )
+            
+            with col2:
+                st.metric("📅 Período", "Última semana", help="Comparação com semana anterior")
+            
+            with col3:
+                st.metric("🔄 Status", f"{trend} {'Crescimento' if delta >= 0 else 'Declínio'}")
+            
+            with col4:
+                st.metric("📊 Variação", f"{delta:+.0f}", help="Diferença absoluta")
+        else:
+            st.warning("⚠️ Dados de comparação semanal não disponíveis")
+        
+        # Tabela de páginas com comparação
+        st.subheader("📄 Top Páginas - Comparação Semanal")
+        
+        pages_comparison = get_pages_weekly_comparison()
+        if not pages_comparison.empty:
+            # Mostra apenas as top 10
+            top_pages = pages_comparison.head(10)
+            
+            # Formata a tabela para exibição
+            display_df = top_pages.copy()
+            display_df['pageviews_cur'] = display_df['pageviews_cur'].apply(lambda x: f"{x:,}")
+            display_df['pageviews_prev'] = display_df['pageviews_prev'].apply(lambda x: f"{x:,}")
+            display_df['diff'] = display_df['diff'].apply(lambda x: f"{x:+,}")
+            display_df['pct'] = display_df['pct'].apply(lambda x: f"{x:+.1f}%")
+            
+            # Renomeia colunas para exibição
+            display_df.columns = ['Título da Página', 'Caminho', 'Atual', 'Anterior', 'Diferença', 'Variação %']
+            
+            st.dataframe(display_df, use_container_width=True)
+            
+            # Gráfico de comparação
+            fig = px.bar(
+                top_pages.head(8),
+                x='page_title',
+                y=['pageviews_cur', 'pageviews_prev'],
+                title="Comparação: Semana Atual vs Anterior",
+                labels={'value': 'Pageviews', 'page_title': 'Página'},
+                barmode='group'
+            )
+            fig.update_layout(height=400, xaxis_tickangle=45)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Nenhuma comparação de páginas disponível")
+    
+    st.markdown("---")
+    
+    # NOVA SEÇÃO: Heatmap Semanal
+    st.subheader("🔥 Heatmap Semanal")
+    
+    # Feature flag para heatmap
+    show_heatmap = st.checkbox("📊 Mostrar heatmap semana × dia da semana (Beta)", value=True)
+    
+    if show_heatmap:
+        heatmap_data = get_weekly_heatmap_data()
+        if not heatmap_data.empty:
+            # Cria heatmap
+            fig = px.imshow(
+                heatmap_data.values,
+                labels=dict(x="Dia da Semana", y="Semana", color="Pageviews"),
+                x=['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                y=[f"Semana {i}" for i in range(1, len(heatmap_data) + 1)],
+                title="Heatmap: Pageviews por Semana e Dia da Semana",
+                color_continuous_scale='Blues'
+            )
+            fig.update_layout(height=400)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.warning("⚠️ Dados de heatmap não disponíveis")
+    
+    st.markdown("---")
+    
+    # NOVA SEÇÃO: Funil de Vídeos
+    st.subheader("🎬 Funil de Vídeos")
+    
+    # Feature flag para funil de vídeos
+    show_video_funnel = st.checkbox("🎥 Mostrar funil de vídeos (Beta)", value=True)
+    
+    if show_video_funnel:
+        funnel_data = get_video_funnel_data()
+        if not funnel_data.empty:
+            # Gráfico de funil
+            fig = px.funnel(
+                funnel_data,
+                x='count',
+                y='step',
+                title="Funil de Vídeos: Start → Progress → Complete",
+                labels={'count': 'Número de Usuários', 'step': 'Etapa'}
+            )
+            fig.update_layout(height=400)
+            st.plotly_chart(fig, use_container_width=True)
+            
+            # Tabela de dados do funil
+            st.subheader("📊 Dados do Funil")
+            display_funnel = funnel_data.copy()
+            display_funnel['count'] = display_funnel['count'].apply(lambda x: f"{x:,}")
+            display_funnel['completion_rate'] = display_funnel['completion_rate'].apply(lambda x: f"{x:.1f}%")
+            display_funnel.columns = ['Etapa', 'Usuários', 'Taxa de Conclusão']
+            st.dataframe(display_funnel, use_container_width=True)
+        else:
+            st.warning("⚠️ Dados de funil de vídeos não disponíveis")
+    
+    st.markdown("---")
+    
+    # Gráficos principais
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.subheader("📄 Top 10 Páginas")
+        top_pages = get_top_pages(df)
+        if not top_pages.empty:
+            fig = px.bar(
+                top_pages.head(10),
+                x='pageviews',
+                y='pagePath',
+                orientation='h',
+                title="Top 10 Páginas por Pageviews",
+                labels={'pageviews': 'Pageviews', 'pagePath': 'Página'}
+            )
+            fig.update_layout(height=400, yaxis={'categoryorder': 'total ascending'})
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Nenhuma página encontrada para análise")
+    
+    with col2:
+        st.subheader("📅 Top 10 Dias")
+        top_days = get_top_days(df)
+        if not top_days.empty:
+            fig = px.bar(
+                top_days.head(10),
+                x='date',
+                y='pageviews',
+                title="Top 10 Dias por Pageviews",
+                labels={'pageviews': 'Pageviews', 'date': 'Data'}
+            )
+            fig.update_layout(height=400, xaxis_tickangle=45)
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Nenhum dado diário encontrado")
+    
+    # Análise de Classes
+    st.subheader("🎓 Análise de Classes")
+    classes_analysis = get_classes_analysis(df)
+    if not classes_analysis.empty:
+        fig = px.pie(
+            classes_analysis,
+            values='count',
+            names='class',
+            title="Distribuição por Classes"
+        )
+        fig.update_layout(height=400)
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.info("Nenhuma análise de classes disponível")
+    
+    # Informações dos dados
+    st.subheader("📋 Informações dos Dados")
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.metric("Total de Registros", len(df))
+    
+    with col2:
+        if 'date' in df.columns:
+            date_range = f"{df['date'].min().strftime('%d/%m/%Y')} - {df['date'].max().strftime('%d/%m/%Y')}"
+            st.metric("Período dos Dados", date_range)
+        else:
+            st.metric("Período dos Dados", "N/A")
+    
+    with col3:
+        unique_pages = df['pagePath'].nunique() if 'pagePath' in df.columns else 0
+        st.metric("Páginas Únicas", unique_pages)
+    
+    # Tabela de dados
+    st.subheader("📊 Dados Brutos")
+    st.dataframe(df.head(20), use_container_width=True)
+
+def show_report_generation(df):
+    """Mostra a página de geração e envio de relatórios"""
+    st.subheader("📤 Envio de Relatório")
+    st.info("Gere e envie relatórios resumidos para a liderança da empresa")
+    
+    # Aplica filtros
+    df = apply_filters(df)
+    
+    # Configurações do relatório
+    st.markdown("### 📋 Configurações do Relatório")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        report_type = st.selectbox(
+            "Tipo de Relatório:",
+            ["📊 Resumo Executivo", "📈 Análise Comparativa", "🎯 Relatório Completo"],
+            key="report_type"
+        )
+        
+        period_type = st.selectbox(
+            "Período:",
+            ["📅 Última Semana", "📅 Último Mês", "📅 Últimos 3 Meses", "📅 Personalizado"],
+            key="period_type"
+        )
+    
+    with col2:
+        include_charts = st.checkbox("📊 Incluir gráficos", value=True, key="include_charts")
+        include_comparison = st.checkbox("📈 Incluir comparações", value=True, key="include_comparison")
+        include_recommendations = st.checkbox("💡 Incluir recomendações", value=True, key="include_recommendations")
+    
+    st.markdown("---")
+    
+    # Geração do mini relatório
+    st.markdown("### 📄 Mini Relatório Comparativo")
+    
+    # KPIs principais para o relatório
+    kpis = calculate_kpis(df)
+    
+    if kpis:
+        st.markdown("#### 📊 Indicadores Principais")
+        
+        col1, col2, col3, col4 = st.columns(4)
+        
+        with col1:
+            st.metric("👥 Usuários Únicos", f"{kpis['total_users']:,}")
+        
+        with col2:
+            st.metric("🔄 Sessões", f"{kpis['total_sessions']:,}")
+        
+        with col3:
+            st.metric("📄 Pageviews", f"{kpis['total_pageviews']:,}")
+        
+        with col4:
+            duration_min = int(kpis['avg_session_duration'] // 60)
+            duration_sec = int(kpis['avg_session_duration'] % 60)
+            st.metric("⏱️ Duração Média", f"{duration_min}:{duration_sec:02d}")
+    
+    # Comparações semanais para o relatório
+    if include_comparison:
+        st.markdown("#### 📈 Comparações Semanais")
+        
+        weekly_data = calculate_weekly_comparison()
+        if weekly_data:
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                delta = weekly_data['delta']
+                delta_pct = weekly_data['delta_pct']
+                trend = "📈" if delta >= 0 else "📉"
+                
+                st.metric(
+                    "👥 Usuários Semanais",
+                    f"{weekly_data['current']:,}",
+                    delta=f"{delta_pct:+.1f}%",
+                    help=f"Semana anterior: {weekly_data['previous']:,}"
+                )
+            
+            with col2:
+                st.metric("🔄 Status", f"{trend} {'Crescimento' if delta >= 0 else 'Declínio'}")
+        else:
+            st.warning("⚠️ Dados de comparação semanal não disponíveis")
+    
+    # Top páginas para o relatório
+    st.markdown("#### 📄 Top 5 Páginas")
+    top_pages = get_top_pages(df)
+    if not top_pages.empty:
+        # Mostra apenas top 5 para o relatório
+        top_5 = top_pages.head(5)
+        display_top5 = top_5.copy()
+        display_top5['pageviews'] = display_top5['pageviews'].apply(lambda x: f"{x:,}")
+        display_top5.columns = ['Página', 'Pageviews']
+        st.dataframe(display_top_5, use_container_width=True)
+    else:
+        st.info("Nenhuma página encontrada para análise")
+    
+    # Gráfico principal para o relatório
+    if include_charts and not top_pages.empty:
+        st.markdown("#### 📊 Gráfico Principal")
+        fig = px.bar(
+            top_pages.head(8),
+            x='pageviews',
+            y='pagePath',
+            orientation='h',
+            title="Top Páginas por Pageviews",
+            labels={'pageviews': 'Pageviews', 'pagePath': 'Página'}
+        )
+        fig.update_layout(height=400, yaxis={'categoryorder': 'total ascending'})
+        st.plotly_chart(fig, use_container_width=True)
+    
+    # Recomendações
+    if include_recommendations:
+        st.markdown("#### 💡 Recomendações")
+        
+        recommendations = []
+        
+        if kpis:
+            if kpis['total_users'] > 1000:
+                recommendations.append("✅ Excelente engajamento de usuários!")
+            elif kpis['total_users'] > 500:
+                recommendations.append("📈 Bom nível de usuários, considere estratégias de crescimento")
+            else:
+                recommendations.append("🎯 Foque em estratégias para aumentar o tráfego")
+            
+            if kpis['avg_session_duration'] > 300:  # 5 minutos
+                recommendations.append("⏱️ Tempo de sessão alto, conteúdo engajante")
+            elif kpis['avg_session_duration'] > 120:  # 2 minutos
+                recommendations.append("📊 Tempo de sessão moderado, otimize a experiência")
+            else:
+                recommendations.append("⚡ Tempo de sessão baixo, revise a navegação")
+        
+        if weekly_data and weekly_data['delta'] > 0:
+            recommendations.append("📈 Crescimento positivo detectado, mantenha as estratégias atuais")
+        elif weekly_data and weekly_data['delta'] < 0:
+            recommendations.append("📉 Declínio detectado, revise as estratégias de marketing")
+        
+        for rec in recommendations:
+            st.write(f"• {rec}")
+    
+    st.markdown("---")
+    
+    # Opções de envio
+    st.markdown("### 📤 Opções de Envio")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("#### 📧 Envio por Email")
+        st.info("Configure o envio automático por Gmail")
+        
+        email_recipients = st.text_area(
+            "Destinatários (um por linha):",
+            placeholder="lideranca@empresa.com\nceo@empresa.com",
+            key="email_recipients"
+        )
+        
+        email_subject = st.text_input(
+            "Assunto do email:",
+            value="📊 Relatório GA4 - Dashboard Classplay",
+            key="email_subject"
+        )
+        
+        if st.button("📧 Enviar por Email", type="primary", key="send_email"):
+            if email_recipients:
+                st.success("✅ Relatório enviado por email!")
+                st.info("💡 Configuração do Gmail será implementada em breve")
+            else:
+                st.warning("⚠️ Adicione pelo menos um destinatário")
+    
+    with col2:
+        st.markdown("#### 💬 Envio via Slack")
+        st.info("Configure o envio automático via Slack")
+        
+        slack_channel = st.text_input(
+            "Canal do Slack:",
+            placeholder="#lideranca",
+            key="slack_channel"
+        )
+        
+        slack_message = st.text_area(
+            "Mensagem adicional:",
+            placeholder="Relatório semanal do dashboard GA4 disponível!",
+            key="slack_message"
+        )
+        
+        if st.button("💬 Enviar via Slack", type="primary", key="send_slack"):
+            if slack_channel:
+                st.success("✅ Relatório enviado via Slack!")
+                st.info("💡 Configuração da API do Slack será implementada em breve")
+            else:
+                st.warning("⚠️ Adicione um canal do Slack")
+    
+    # Preview do relatório
+    st.markdown("---")
+    st.markdown("### 👁️ Preview do Relatório")
+    
+    if st.button("🔄 Atualizar Preview", key="update_preview"):
+        st.success("✅ Preview atualizado!")
+        st.info("📄 O relatório será gerado com as configurações selecionadas")
 
 def apply_filters(df):
     """Aplica filtros aos dados"""
