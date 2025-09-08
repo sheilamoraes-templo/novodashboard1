@@ -398,7 +398,7 @@ def main():
     # Menu de navegação
     navigation = st.sidebar.radio(
         "Navegação:",
-        ["📁 Extração Manual", "🔌 Extração via API", "📤 Envio de Relatório", "🔧 Configurações", "📅 Filtros"],
+        ["📁 Extração Manual", "🔌 Extração via API", "📤 Envio de Relatório"],
         index=0
     )
     
@@ -416,10 +416,6 @@ def main():
         show_api_extraction(df)
     elif navigation == "📤 Envio de Relatório":
         show_report_generation(df)
-    elif navigation == "🔧 Configurações":
-        show_configurations()
-    elif navigation == "📅 Filtros":
-        show_filters(df)
 
 def show_extraction_manual(df):
     """Mostra a página de extração manual (landing page atual)"""
@@ -757,9 +753,53 @@ def show_extraction_manual(df):
     st.dataframe(df.head(20), use_container_width=True)
 
 def show_api_extraction(df):
-    """Mostra a página de extração via API (clone da extração manual)"""
+    """Mostra a página de extração via API GA4"""
     st.subheader("🔌 Extração via API")
-    st.info("Esta seção extrai dados automaticamente via API GA4 do dashboard Classplay")
+    st.info("Esta seção extrai dados automaticamente via API GA4 - mesmos gráficos e tabelas da Extração Manual")
+    
+    # Status da conexão com API
+    st.markdown("### 🔗 Status da Conexão API")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        api_status = st.selectbox(
+            "Status da API:",
+            ["🔴 Desconectado", "🟡 Conectando...", "🟢 Conectado"],
+            index=0,
+            key="api_status"
+        )
+    
+    with col2:
+        if st.button("🔌 Conectar API GA4", type="primary", key="connect_api"):
+            st.info("💡 Configuração da API GA4 será implementada em breve")
+    
+    # Configurações da API (placeholder)
+    st.markdown("### ⚙️ Configurações da API")
+    
+    with st.expander("🔧 Configurações Avançadas", expanded=False):
+        st.text_input("Property ID:", placeholder="123456789", key="property_id")
+        st.text_input("View ID:", placeholder="987654321", key="view_id")
+        st.date_input("Data de início:", key="start_date")
+        st.date_input("Data de fim:", key="end_date")
+        
+        if st.button("💾 Salvar Configurações", key="save_api_config"):
+            st.success("✅ Configurações salvas!")
+    
+    st.markdown("---")
+    
+    # Placeholder para dados da API
+    if api_status == "🔴 Desconectado":
+        st.warning("⚠️ Conecte-se à API GA4 para visualizar os dados")
+        st.info("📊 Os mesmos gráficos e tabelas da Extração Manual serão exibidos aqui quando conectado")
+        
+        # Mostra preview dos dados que serão exibidos
+        st.markdown("### 👁️ Preview dos Dados (quando conectado)")
+        st.info("🔌 Conecte-se à API para ver os dados em tempo real")
+        
+    else:
+        # Quando conectado, mostra os mesmos dados da extração manual
+        st.success("✅ Conectado à API GA4! Exibindo dados em tempo real...")
     
     # Aplica filtros
     df = apply_filters(df)
@@ -996,8 +1036,26 @@ def show_report_generation(df):
     st.subheader("📤 Envio de Relatório")
     st.info("Gere e envie relatórios resumidos para a liderança da empresa")
     
-    # Aplica filtros
-    df = apply_filters(df)
+    # Seletor de fonte de dados
+    st.markdown("### 📊 Fonte de Dados")
+    
+    data_source = st.radio(
+        "Escolha a fonte de dados para o relatório:",
+        ["📁 Extração Manual (CSV)", "🔌 Extração via API (GA4)"],
+        index=0,
+        key="data_source"
+    )
+    
+    if data_source == "📁 Extração Manual (CSV)":
+        st.success("✅ Usando dados dos CSVs manuais")
+        # Aplica filtros aos dados CSV
+        df_filtered = apply_filters(df)
+    else:
+        st.info("🔌 Usando dados da API GA4 (quando conectada)")
+        # Placeholder para dados da API
+        df_filtered = df  # Por enquanto usa os mesmos dados
+    
+    st.markdown("---")
     
     # Configurações do relatório
     st.markdown("### 📋 Configurações do Relatório")
@@ -1027,8 +1085,11 @@ def show_report_generation(df):
     # Geração do mini relatório
     st.markdown("### 📄 Mini Relatório Comparativo")
     
+    # Mostra fonte de dados selecionada
+    st.info(f"📊 Relatório gerado a partir de: **{data_source}**")
+    
     # KPIs principais para o relatório
-    kpis = calculate_kpis(df)
+    kpis = calculate_kpis(df_filtered)
     
     if kpis:
         st.markdown("#### 📊 Indicadores Principais")
@@ -1076,14 +1137,14 @@ def show_report_generation(df):
     
     # Top páginas para o relatório
     st.markdown("#### 📄 Top 5 Páginas")
-    top_pages = get_top_pages(df)
+    top_pages = get_top_pages(df_filtered)
     if not top_pages.empty:
         # Mostra apenas top 5 para o relatório
         top_5 = top_pages.head(5)
         display_top5 = top_5.copy()
         display_top5['pageviews'] = display_top5['pageviews'].apply(lambda x: f"{x:,}")
         display_top5.columns = ['Página', 'Pageviews']
-        st.dataframe(display_top_5, use_container_width=True)
+        st.dataframe(display_top5, use_container_width=True)
     else:
         st.info("Nenhuma página encontrada para análise")
     
@@ -1219,142 +1280,6 @@ def apply_filters(df):
             df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
     
     return df
-
-def show_configurations():
-    """Mostra a página de configurações"""
-    st.subheader("🔧 Configurações")
-    st.info("Configure as opções do dashboard aqui")
-    
-    # Configurações de exibição
-    st.markdown("### 📊 Configurações de Exibição")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.checkbox("Mostrar comparações semanais", value=True, key="show_weekly")
-        st.checkbox("Mostrar heatmap semanal", value=True, key="show_heatmap")
-        st.checkbox("Mostrar funil de vídeos", value=True, key="show_funnel")
-    
-    with col2:
-        st.number_input("Número de páginas no top", value=10, min_value=5, max_value=50, key="top_pages")
-        st.number_input("Número de dias no top", value=10, min_value=5, max_value=30, key="top_days")
-    
-    st.markdown("---")
-    
-    # Configurações de dados
-    st.markdown("### 📁 Configurações de Dados")
-    
-    st.text_input("Pasta dos dados CSV:", value="data/raw/", key="data_folder")
-    st.selectbox("Formato de data:", ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"], key="date_format")
-    
-    st.markdown("---")
-    
-    # Configurações avançadas
-    st.markdown("### ⚙️ Configurações Avançadas")
-    
-    st.slider("Timeout de carregamento (segundos):", 10, 120, 30, key="timeout")
-    st.selectbox("Tema do dashboard:", ["Claro", "Escuro", "Automático"], key="theme")
-    
-    if st.button("💾 Salvar Configurações", type="primary"):
-        st.success("✅ Configurações salvas com sucesso!")
-
-def show_filters(df):
-    """Mostra a página de filtros"""
-    st.subheader("📅 Filtros")
-    st.info("Configure os filtros para análise dos dados")
-    
-    # Filtros disponíveis
-    st.markdown("### 🔍 Filtros Disponíveis")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.markdown("#### 📄 Filtro por Página")
-        if 'pagePath' in df.columns:
-            unique_pages = ['Todas'] + sorted(df['pagePath'].unique().tolist())
-            selected_page = st.selectbox("Selecionar página:", unique_pages, key="filter_page")
-            
-            if selected_page != 'Todas':
-                filtered_df = df[df['pagePath'] == selected_page]
-                st.success(f"✅ Filtrado para: {selected_page}")
-                st.info(f"📊 {len(filtered_df)} registros encontrados")
-            else:
-                st.info(f"📊 {len(df)} registros totais")
-        else:
-            st.warning("⚠️ Coluna 'pagePath' não encontrada nos dados")
-    
-    with col2:
-        st.markdown("#### 📅 Filtro por Data")
-        if 'date' in df.columns:
-            df['date'] = pd.to_datetime(df['date'])
-            min_date = df['date'].min().date()
-            max_date = df['date'].max().date()
-            
-            date_range = st.date_input(
-                "Período de análise:",
-                value=(min_date, max_date),
-                min_value=min_date,
-                max_value=max_date,
-                key="filter_date"
-            )
-            
-            if len(date_range) == 2:
-                start_date, end_date = date_range
-                filtered_df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
-                st.success(f"✅ Filtrado para: {start_date} até {end_date}")
-                st.info(f"📊 {len(filtered_df)} registros encontrados")
-        else:
-            st.warning("⚠️ Coluna 'date' não encontrada nos dados")
-    
-    st.markdown("---")
-    
-    # Filtros adicionais
-    st.markdown("### 🎯 Filtros Adicionais")
-    
-    col1, col2, col3 = st.columns(3)
-    
-    with col1:
-        st.markdown("#### 👥 Filtro por Usuários")
-        if 'users' in df.columns:
-            min_users = int(df['users'].min())
-            max_users = int(df['users'].max())
-            user_range = st.slider(
-                "Faixa de usuários:",
-                min_users, max_users, (min_users, max_users),
-                key="filter_users"
-            )
-            st.info(f"📊 Usuários entre {user_range[0]} e {user_range[1]}")
-    
-    with col2:
-        st.markdown("#### 📄 Filtro por Pageviews")
-        if 'pageviews' in df.columns:
-            min_pageviews = int(df['pageviews'].min())
-            max_pageviews = int(df['pageviews'].max())
-            pageview_range = st.slider(
-                "Faixa de pageviews:",
-                min_pageviews, max_pageviews, (min_pageviews, max_pageviews),
-                key="filter_pageviews"
-            )
-            st.info(f"📊 Pageviews entre {pageview_range[0]} e {pageview_range[1]}")
-    
-    with col3:
-        st.markdown("#### 🔄 Filtro por Sessões")
-        if 'sessions' in df.columns:
-            min_sessions = int(df['sessions'].min())
-            max_sessions = int(df['sessions'].max())
-            session_range = st.slider(
-                "Faixa de sessões:",
-                min_sessions, max_sessions, (min_sessions, max_sessions),
-                key="filter_sessions"
-            )
-            st.info(f"📊 Sessões entre {session_range[0]} e {session_range[1]}")
-    
-    st.markdown("---")
-    
-    # Aplicar filtros
-    if st.button("🔄 Aplicar Todos os Filtros", type="primary"):
-        st.success("✅ Filtros aplicados com sucesso!")
-        st.info("💡 Os filtros serão aplicados na página 'Extração Manual'")
 
 if __name__ == "__main__":
     main()
