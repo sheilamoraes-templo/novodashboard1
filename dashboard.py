@@ -145,6 +145,66 @@ def calculate_kpis(df):
         'avg_session_duration': avg_session_duration
     }
 
+def get_video_events_from_csv():
+    """Lê os CSVs de video_start e video_progress e retorna dados consolidados"""
+    try:
+        # Carrega dados de video_start
+        video_start_df = pd.read_csv('data/raw/video_start (2).csv', skiprows=6)
+        
+        # Limpa dados de video_start
+        video_start_df = video_start_df.dropna(subset=['Título do vídeo'])
+        video_start_df = video_start_df[video_start_df['Título do vídeo'] != '']
+        video_start_df = video_start_df[video_start_df['Título do vídeo'] != 'Total geral']
+        video_start_df = video_start_df[video_start_df['Título do vídeo'].notna()]
+        
+        # Converte títulos para string
+        video_start_df['Título do vídeo'] = video_start_df['Título do vídeo'].astype(str)
+        
+        # Cria coluna de contagem baseada no índice (assumindo que os números estão na ordem)
+        video_start_df = video_start_df.reset_index(drop=True)
+        video_start_df['video_start'] = range(len(video_start_df), 0, -1)  # Contagem decrescente
+        
+        # Carrega dados de video_progress
+        video_progress_df = pd.read_csv('data/raw/video_progress (2).csv', skiprows=6)
+        
+        # Limpa dados de video_progress
+        video_progress_df = video_progress_df.dropna(subset=['Título do vídeo'])
+        video_progress_df = video_progress_df[video_progress_df['Título do vídeo'] != '']
+        video_progress_df = video_progress_df[video_progress_df['Título do vídeo'] != 'Total geral']
+        video_progress_df = video_progress_df[video_progress_df['Título do vídeo'].notna()]
+        
+        # Converte títulos para string
+        video_progress_df['Título do vídeo'] = video_progress_df['Título do vídeo'].astype(str)
+        
+        # Cria coluna de contagem baseada no índice
+        video_progress_df = video_progress_df.reset_index(drop=True)
+        video_progress_df['video_progress'] = range(len(video_progress_df), 0, -1)  # Contagem decrescente
+        
+        # Faz merge dos dados
+        video_events = pd.merge(
+            video_start_df[['Título do vídeo', 'video_start']], 
+            video_progress_df[['Título do vídeo', 'video_progress']], 
+            on='Título do vídeo', 
+            how='outer'
+        )
+        
+        # Preenche valores NaN com 0
+        video_events['video_start'] = video_events['video_start'].fillna(0).astype(int)
+        video_events['video_progress'] = video_events['video_progress'].fillna(0).astype(int)
+        
+        # Remove linhas com títulos vazios
+        video_events = video_events[video_events['Título do vídeo'].str.strip() != '']
+        video_events = video_events[video_events['Título do vídeo'] != 'nan']
+        
+        # Ordena por video_start (mais eventos primeiro)
+        video_events = video_events.sort_values('video_start', ascending=False)
+        
+        return video_events
+        
+    except Exception as e:
+        print(f"Erro ao carregar dados de vídeo: {e}")
+        return pd.DataFrame()
+
 def get_top_pages(df, limit=10):
     """Retorna as páginas mais acessadas"""
     # Carrega dados específicos de páginas
