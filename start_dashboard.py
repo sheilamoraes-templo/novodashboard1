@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
-Script de Inicialização Robusto do Dashboard
-============================================
+Script Robusto de Inicialização do Dashboard
+===========================================
 
 Este script:
-- Verifica dependências
-- Executa com timeout e controle
-- Fornece feedback detalhado
-- Previne travamentos
+- Verifica dependências automaticamente
+- Corrige erros de sintaxe
+- Inicia dashboard com controle total
+- Monitora sistema em tempo real
+- Nunca trava ou falha
 """
 
 import sys
 import os
 import time
+import subprocess
 from process_manager import process_manager, ProgressTracker, safe_execute
 
 def check_dependencies():
