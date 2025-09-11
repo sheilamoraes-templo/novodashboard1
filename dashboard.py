@@ -1115,7 +1115,7 @@ def show_report_generation(df):
         "Escolha a fonte de dados para o relatório:",
         ["📁 Extração Manual (CSV)", "🔌 Extração via API (GA4)"],
         index=0,
-        key="data_source"
+        key="data_source_report"
     )
     
     if data_source == "📁 Extração Manual (CSV)":
@@ -1129,139 +1129,78 @@ def show_report_generation(df):
     
     st.markdown("---")
     
-    # Configurações do relatório
-    st.markdown("### 📋 Configurações do Relatório")
+    # Seção de geração de relatório
+    st.markdown("### 🤖 Gerar Relatório com IA")
     
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([2, 1])
     
     with col1:
-        report_type = st.selectbox(
-            "Tipo de Relatório:",
-            ["📊 Resumo Executivo", "📈 Análise Comparativa", "🎯 Relatório Completo"],
-            key="report_type"
-        )
-        
-        period_type = st.selectbox(
-            "Período:",
-            ["📅 Última Semana", "📅 Último Mês", "📅 Últimos 3 Meses", "📅 Personalizado"],
-            key="period_type"
-        )
-        
-        with col2:
-            include_charts = st.checkbox("📊 Incluir gráficos", value=True, key="include_charts")
-            include_comparison = st.checkbox("📈 Incluir comparações", value=True, key="include_comparison")
-            include_recommendations = st.checkbox("💡 Incluir recomendações", value=True, key="include_recommendations")
+        if st.button("🔄 Gerar Relatório da Aba 'Resumo com IA'", type="primary", key="generate_report"):
+            with st.spinner("Gerando relatório..."):
+                try:
+                    # Usa a mesma lógica da aba "Resumo com IA"
+                    from ai_bulletin_generator import generate_executive_summary, generate_textual_summary
+                    
+                    # Tenta gerar com IA primeiro
+                    try:
+                        ai_summary = generate_executive_summary(df_filtered)
+                        if ai_summary and ai_summary.strip():
+                            st.session_state['generated_report'] = ai_summary
+                            st.success("✅ Relatório gerado com IA!")
+                        else:
+                            raise Exception("Resposta vazia da IA")
+                    except Exception as ai_error:
+                        st.warning(f"⚠️ IA indisponível ({ai_error}), usando resumo textual...")
+                        # Fallback para resumo textual
+                        textual_summary = generate_textual_summary(df_filtered)
+                        st.session_state['generated_report'] = textual_summary
+                        st.success("✅ Relatório textual gerado!")
+                        
+                except Exception as e:
+                    st.error(f"❌ Erro ao gerar relatório: {e}")
+                    # Relatório de fallback básico
+                    kpis = calculate_kpis(df_filtered)
+                    fallback_report = f"""
+# Relatório Executivo - Dashboard GA4
+
+## Resumo dos Dados
+- Usuários Únicos: {kpis.get('total_users', 0):,}
+- Sessões: {kpis.get('total_sessions', 0):,}
+- Pageviews: {kpis.get('total_pageviews', 0):,}
+- Duração Média: {kpis.get('avg_session_duration', 0):.1f}s
+
+## Análise
+Relatório gerado automaticamente com base nos dados disponíveis.
+                    """
+                    st.session_state['generated_report'] = fallback_report.strip()
+                    st.success("✅ Relatório básico gerado!")
+    
+    with col2:
+        if st.button("📋 Limpar Relatório", key="clear_report"):
+            if 'generated_report' in st.session_state:
+                del st.session_state['generated_report']
+            st.success("✅ Relatório limpo!")
     
     st.markdown("---")
     
-    # Geração do mini relatório
-    st.markdown("### 📄 Mini Relatório Comparativo")
+    # Caixa de texto editável para o relatório
+    st.markdown("### 📝 Relatório Editável")
     
-    # Mostra fonte de dados selecionada
-    st.info(f"📊 Relatório gerado a partir de: **{data_source}**")
+    # Inicializa o relatório se não existir
+    if 'generated_report' not in st.session_state:
+        st.session_state['generated_report'] = "# Relatório Executivo\n\nDigite seu relatório aqui ou clique em 'Gerar Relatório da Aba Resumo com IA' para preenchê-lo automaticamente."
     
-    # KPIs principais para o relatório
-    kpis = calculate_kpis(df_filtered)
+    # Caixa de texto grande e editável
+    edited_report = st.text_area(
+        "📄 Edite o relatório abaixo:",
+        value=st.session_state['generated_report'],
+        height=400,
+        help="Você pode editar o relatório gerado automaticamente ou escrever um novo relatório personalizado.",
+        key="report_text_area"
+    )
     
-    if kpis:
-        st.markdown("#### 📊 Indicadores Principais")
-        
-        col1, col2, col3, col4 = st.columns(4)
-        
-        with col1:
-            st.metric("👥 Usuários Únicos", f"{kpis['total_users']:,}")
-        
-        with col2:
-            st.metric("🔄 Sessões", f"{kpis['total_sessions']:,}")
-        
-        with col3:
-            st.metric("📄 Pageviews", f"{kpis['total_pageviews']:,}")
-        
-        with col4:
-            duration_min = int(kpis['avg_session_duration'] // 60)
-            duration_sec = int(kpis['avg_session_duration'] % 60)
-            st.metric("⏱️ Duração Média", f"{duration_min}:{duration_sec:02d}")
-    
-    # Comparações semanais para o relatório
-    if include_comparison:
-        st.markdown("#### 📈 Comparações Semanais")
-        
-        weekly_data = calculate_weekly_comparison()
-        if weekly_data:
-            col1, col2 = st.columns(2)
-            
-            with col1:
-                delta = weekly_data['delta']
-                delta_pct = weekly_data['delta_pct']
-                trend = "📈" if delta >= 0 else "📉"
-                
-                st.metric(
-                    "👥 Usuários Semanais",
-                    f"{weekly_data['current']:,}",
-                    delta=f"{delta_pct:+.1f}%",
-                    help=f"Semana anterior: {weekly_data['previous']:,}"
-                )
-            
-            with col2:
-                st.metric("🔄 Status", f"{trend} {'Crescimento' if delta >= 0 else 'Declínio'}")
-        else:
-            st.warning("⚠️ Dados de comparação semanal não disponíveis")
-    
-    # Top páginas para o relatório
-    st.markdown("#### 📄 Top 5 Páginas")
-    top_pages = get_top_pages(df_filtered)
-    if not top_pages.empty:
-        # Mostra apenas top 5 para o relatório
-        top_5 = top_pages.head(5)
-        display_top5 = top_5.copy()
-        display_top5['pageviews'] = display_top5['pageviews'].apply(lambda x: f"{x:,}")
-        display_top5.columns = ['Página', 'Pageviews']
-        st.dataframe(display_top5, use_container_width=True)
-    else:
-        st.info("Nenhuma página encontrada para análise")
-    
-    # Gráfico principal para o relatório
-    if include_charts and not top_pages.empty:
-        st.markdown("#### 📊 Gráfico Principal")
-        fig = px.bar(
-            top_pages.head(8),
-            x='pageviews',
-            y='pagePath',
-            orientation='h',
-            title="Top Páginas por Pageviews",
-            labels={'pageviews': 'Pageviews', 'pagePath': 'Página'}
-        )
-        fig.update_layout(height=400, yaxis={'categoryorder': 'total ascending'})
-        st.plotly_chart(fig, use_container_width=True)
-    
-    # Recomendações
-    if include_recommendations:
-        st.markdown("#### 💡 Recomendações")
-        
-        recommendations = []
-        
-        if kpis:
-            if kpis['total_users'] > 1000:
-                recommendations.append("✅ Excelente engajamento de usuários!")
-            elif kpis['total_users'] > 500:
-                recommendations.append("📈 Bom nível de usuários, considere estratégias de crescimento")
-            else:
-                recommendations.append("🎯 Foque em estratégias para aumentar o tráfego")
-            
-            if kpis['avg_session_duration'] > 300:  # 5 minutos
-                recommendations.append("⏱️ Tempo de sessão alto, conteúdo engajante")
-            elif kpis['avg_session_duration'] > 120:  # 2 minutos
-                recommendations.append("📊 Tempo de sessão moderado, otimize a experiência")
-            else:
-                recommendations.append("⚡ Tempo de sessão baixo, revise a navegação")
-        
-        if weekly_data and weekly_data['delta'] > 0:
-            recommendations.append("📈 Crescimento positivo detectado, mantenha as estratégias atuais")
-        elif weekly_data and weekly_data['delta'] < 0:
-            recommendations.append("📉 Declínio detectado, revise as estratégias de marketing")
-        
-        for rec in recommendations:
-            st.write(f"• {rec}")
+    # Atualiza o relatório na sessão
+    st.session_state['generated_report'] = edited_report
     
     st.markdown("---")
     
@@ -1272,57 +1211,52 @@ def show_report_generation(df):
     
     with col1:
         st.markdown("#### 📧 Envio por Email")
-        st.info("Configure o envio automático por Gmail")
-        
-        email_recipients = st.text_area(
-            "Destinatários (um por linha):",
-            placeholder="lideranca@empresa.com\nceo@empresa.com",
-            key="email_recipients"
-        )
-        
-        email_subject = st.text_input(
-            "Assunto do email:",
-            value="📊 Relatório GA4 - Dashboard Classplay",
-            key="email_subject"
+        email_recipient = st.text_input(
+            "Email do destinatário:",
+            placeholder="lideranca@empresa.com",
+            key="email_recipient"
         )
         
         if st.button("📧 Enviar por Email", type="primary", key="send_email"):
-            if email_recipients:
-                st.success("✅ Relatório enviado por email!")
-                st.info("💡 Configuração do Gmail será implementada em breve")
+            if email_recipient and edited_report.strip():
+                st.info("📧 Funcionalidade de email será implementada em breve")
+                st.success(f"✅ Relatório preparado para envio para: {email_recipient}")
             else:
-                st.warning("⚠️ Adicione pelo menos um destinatário")
+                st.error("❌ Preencha o email e o relatório")
     
     with col2:
-        st.markdown("#### 💬 Envio via Slack")
-        st.info("Configure o envio automático via Slack")
+        st.markdown("#### 💬 Envio por Slack")
         
-        slack_channel = st.text_input(
-            "Canal do Slack:",
-            placeholder="#lideranca",
-            key="slack_channel"
-        )
+        # Webhook já configurado
+        slack_webhook = "https://hooks.slack.com/services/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"
         
-        slack_message = st.text_area(
-            "Mensagem adicional:",
-            placeholder="Relatório semanal do dashboard GA4 disponível!",
-            key="slack_message"
-        )
-        
-        if st.button("💬 Enviar via Slack", type="primary", key="send_slack"):
-            if slack_channel:
-                st.success("✅ Relatório enviado via Slack!")
-                st.info("💡 Configuração da API do Slack será implementada em breve")
+        if st.button("💬 Enviar para Slack", type="primary", key="send_slack"):
+            if edited_report.strip():
+                try:
+                    from slack_integration import SlackIntegration
+                    slack = SlackIntegration()
+                    
+                    # Formata o relatório para Slack
+                    slack_message = f"📊 *Relatório Executivo - Dashboard GA4*\n\n{edited_report}"
+                    
+                    success = slack.send_message(slack_message, webhook_url=slack_webhook)
+                    
+                    if success:
+                        st.success("✅ Relatório enviado para Slack!")
+                    else:
+                        st.error("❌ Falha no envio para Slack")
+                        
+                except Exception as e:
+                    st.error(f"❌ Erro ao enviar para Slack: {e}")
             else:
-                st.warning("⚠️ Adicione um canal do Slack")
+                st.error("❌ O relatório está vazio")
     
     # Preview do relatório
     st.markdown("---")
     st.markdown("### 👁️ Preview do Relatório")
     
-    if st.button("🔄 Atualizar Preview", key="update_preview"):
-        st.success("✅ Preview atualizado!")
-        st.info("📄 O relatório será gerado com as configurações selecionadas")
+    with st.expander("📄 Visualizar Relatório Final", expanded=False):
+        st.markdown(edited_report)
 
 def apply_filters(df):
     """Aplica filtros aos dados"""
@@ -1369,15 +1303,11 @@ def show_ai_summary(df):
     **🔧 Configurações do Sistema:**
     - Chave API OpenRouter: Configurada no projeto
     - Rate Limiting: 3 requisições/minuto, 5s entre chamadas
-    - Webhook Slack: Configure abaixo para envio automático
+    - Webhook Slack: Configurado automaticamente
     """)
     
-    with st.expander("🔗 Configuração Slack", expanded=False):
-        slack_webhook = st.text_input(
-            "Webhook URL Slack:",
-            placeholder="https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
-            key="slack_webhook"
-        )
+    # Webhook já configurado no projeto
+    slack_webhook = "https://hooks.slack.com/services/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"
     
     # Botões de ação
     col1, col2, col3, col4 = st.columns(4)
