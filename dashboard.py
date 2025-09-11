@@ -4,6 +4,17 @@ import plotly.express as px
 import plotly.graph_objects as go
 from datetime import datetime, timedelta
 import os
+import json
+
+# Importações para IA e Slack
+try:
+    from openrouter_rate_limiter import initialize_openrouter, get_openrouter_client
+    from slack_integration import initialize_slack, get_slack_notifier
+    from ai_bulletin_generator import initialize_ai_generator, get_ai_generator
+    AI_AVAILABLE = True
+except ImportError:
+    AI_AVAILABLE = False
+    st.warning("⚠️ Módulos de IA e Slack não disponíveis. Execute: pip install requests")
 
 # Configuração da página
 st.set_page_config(
@@ -458,8 +469,9 @@ def main():
     # Menu de navegação
     navigation = st.sidebar.radio(
         "Navegação:",
-        ["📁 Extração Manual", "🔌 Extração via API", "📤 Envio de Relatório"],
-        index=0
+        ["📁 Extração Manual", "🔌 Extração via API", "🤖 Resumo com IA", "📤 Envio de Relatório"],
+        index=0,
+        key="main_navigation"
     )
     
     # Carrega dados
@@ -468,12 +480,14 @@ def main():
     if df.empty:
         st.warning("⚠️ Nenhum dado encontrado. Verifique se há arquivos CSV na pasta data/raw/")
         return
-    
+        
     # Conteúdo baseado na navegação selecionada
     if navigation == "📁 Extração Manual":
         show_extraction_manual(df)
     elif navigation == "🔌 Extração via API":
         show_api_extraction(df)
+    elif navigation == "🤖 Resumo com IA":
+        show_ai_summary(df)
     elif navigation == "📤 Envio de Relatório":
         show_report_generation(df)
 
@@ -804,14 +818,14 @@ def show_extraction_manual(df):
         else:
             st.metric("Período dos Dados", "N/A")
     
-    with col3:
-        unique_pages = df['pagePath'].nunique() if 'pagePath' in df.columns else 0
-        st.metric("Páginas Únicas", unique_pages)
+        with col3:
+            unique_pages = df['pagePath'].nunique() if 'pagePath' in df.columns else 0
+            st.metric("Páginas Únicas", unique_pages)
+        
+        # Tabela de dados
+        st.subheader("📊 Dados Brutos")
+        st.dataframe(df.head(20), use_container_width=True)
     
-    # Tabela de dados
-    st.subheader("📊 Dados Brutos")
-    st.dataframe(df.head(20), use_container_width=True)
-
 def show_api_extraction(df):
     """Mostra a página de extração via API GA4"""
     st.subheader("🔌 Extração via API")
@@ -1134,11 +1148,11 @@ def show_report_generation(df):
             ["📅 Última Semana", "📅 Último Mês", "📅 Últimos 3 Meses", "📅 Personalizado"],
             key="period_type"
         )
-    
-    with col2:
-        include_charts = st.checkbox("📊 Incluir gráficos", value=True, key="include_charts")
-        include_comparison = st.checkbox("📈 Incluir comparações", value=True, key="include_comparison")
-        include_recommendations = st.checkbox("💡 Incluir recomendações", value=True, key="include_recommendations")
+        
+        with col2:
+            include_charts = st.checkbox("📊 Incluir gráficos", value=True, key="include_charts")
+            include_comparison = st.checkbox("📈 Incluir comparações", value=True, key="include_comparison")
+            include_recommendations = st.checkbox("💡 Incluir recomendações", value=True, key="include_recommendations")
     
     st.markdown("---")
     
@@ -1340,6 +1354,142 @@ def apply_filters(df):
             df = df[(df['date'].dt.date >= start_date) & (df['date'].dt.date <= end_date)]
     
     return df
+
+def show_ai_summary(df):
+    """Mostra a página de resumo com IA"""
+    st.subheader("🤖 Resumo com IA")
+    st.info("Esta seção gera resumos executivos automáticos usando Inteligência Artificial")
+    
+    if not AI_AVAILABLE:
+        st.error("❌ Módulos de IA não disponíveis. Verifique as dependências.")
+        return
+    
+    # Configurações de API
+    st.markdown("### ⚙️ Configurações de API")
+    
+    with st.expander("🔧 Configurações Avançadas", expanded=True):
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            openrouter_key = st.text_input(
+                "Chave API OpenRouter:",
+                value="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",
+                type="password",
+                key="openrouter_key"
+            )
+        
+        with col2:
+            slack_webhook = st.text_input(
+                "Webhook URL Slack:",
+                placeholder="https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+                key="slack_webhook"
+            )
+    
+    # Botões de ação
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        if st.button("🔌 Testar Conexão OpenRouter", type="primary", key="test_openrouter"):
+            if openrouter_key:
+                with st.spinner("Testando conexão..."):
+                    try:
+                        client = initialize_openrouter(openrouter_key)
+                        if client.test_connection():
+                            st.success("✅ Conexão OpenRouter funcionando!")
+                        else:
+                            st.error("❌ Falha na conexão OpenRouter")
+                    except Exception as e:
+                        st.error(f"❌ Erro: {e}")
+            else:
+                st.warning("⚠️ Insira a chave API OpenRouter")
+    
+    with col2:
+        if st.button("🔗 Testar Conexão Slack", type="secondary", key="test_slack"):
+            if slack_webhook:
+                with st.spinner("Testando conexão..."):
+                    try:
+                        notifier = initialize_slack(slack_webhook)
+                        if notifier.test_connection():
+                            st.success("✅ Conexão Slack funcionando!")
+                        else:
+                            st.error("❌ Falha na conexão Slack")
+                    except Exception as e:
+                        st.error(f"❌ Erro: {e}")
+            else:
+                st.warning("⚠️ Insira a URL do webhook Slack")
+    
+    with col3:
+        if st.button("📊 Gerar Resumo Completo", type="success", key="generate_summary"):
+            if openrouter_key and slack_webhook:
+                with st.spinner("Gerando resumo com IA..."):
+                    try:
+                        # Inicializa sistemas
+                        ai_generator = initialize_ai_generator(openrouter_key)
+                        slack_notifier = initialize_slack(slack_webhook)
+                        
+                        # Gera resumo
+                        summary = ai_generator.generate_executive_summary()
+                        
+                        if summary:
+                            st.success("✅ Resumo gerado com sucesso!")
+                            
+                            # Exibe resumo
+                            st.markdown("### 📝 Resumo Executivo")
+                            st.write(summary)
+                            
+                            # Envia para Slack
+                            with st.spinner("Enviando para Slack..."):
+                                data = ai_generator.extract_dashboard_data()
+                                if slack_notifier.send_dashboard_summary(data, summary):
+                                    st.success("✅ Resumo enviado para Slack!")
+                                else:
+                                    st.error("❌ Falha ao enviar para Slack")
+                        else:
+                            st.error("❌ Falha ao gerar resumo")
+                            
+                    except Exception as e:
+                        st.error(f"❌ Erro: {e}")
+            else:
+                st.warning("⚠️ Configure as chaves API antes de gerar o resumo")
+    
+    # Estatísticas de uso
+    st.markdown("### 📊 Estatísticas de Uso")
+    
+    if 'openrouter_client' in st.session_state:
+        stats = st.session_state.openrouter_client.get_stats()
+        col1, col2, col3, col4 = st.columns(4)
+        
+        with col1:
+            st.metric("Total de Requisições", stats.get('total_requests', 0))
+        with col2:
+            st.metric("Requisições Bem-sucedidas", stats.get('successful_requests', 0))
+        with col3:
+            st.metric("Requisições Falharam", stats.get('failed_requests', 0))
+        with col4:
+            st.metric("Rate Limited", stats.get('rate_limited_requests', 0))
+    
+    # Informações sobre o sistema
+    st.markdown("### ℹ️ Sobre o Sistema")
+    
+    st.info("""
+    **🤖 Sistema de IA Integrado:**
+    - Rate limiting rigoroso (3 req/min, 5s entre chamadas)
+    - Retry automático em caso de erro
+    - Monitoramento completo de uso
+    - Integração direta com Slack
+    
+    **📊 Dados Analisados:**
+    - KPIs principais do GA4
+    - Top páginas mais acessadas
+    - Análise de vídeos e engajamento
+    - Tendências semanais
+    
+    **🎯 Resumos Gerados:**
+    - Linguagem executiva e profissional
+    - Insights baseados em dados reais
+    - Sugestões de ações estratégicas
+    - Formatação otimizada para Slack
+    """)
 
 if __name__ == "__main__":
     main()
