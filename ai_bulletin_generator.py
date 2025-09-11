@@ -37,19 +37,21 @@ class AIBulletinGenerator:
         # Templates de prompts
         self.prompts = {
             'executive_summary': """
-            Analise os dados do Google Analytics 4 da empresa Classplay e gere um resumo executivo profissional.
+            Analise os dados do Google Analytics 4 da empresa Classplay e gere um resumo executivo textual focado em dados e comparações.
 
             Dados fornecidos:
             {data}
 
             Instruções:
-            - Gere um resumo de máximo 4 parágrafos
-            - Foque nos insights mais importantes para a liderança
+            - Gere um resumo textual de máximo 3 parágrafos
+            - Foque em dados específicos e métricas quantitativas
+            - Compare performance da semana atual vs semana anterior
+            - Compare performance do mês atual vs contexto geral
             - Use linguagem executiva e profissional
-            - Inclua métricas específicas e comparações
-            - Identifique tendências e padrões importantes
-            - Sugira ações estratégicas quando apropriado
+            - Inclua números específicos e percentuais de variação
+            - Identifique tendências importantes baseadas nos dados
             - Responda em português brasileiro
+            - Formato: texto corrido para envio via Slack
             """,
             
             'performance_analysis': """
@@ -224,20 +226,107 @@ class AIBulletinGenerator:
         }
     
     def _analyze_weekly_trends(self, weekly_df: pd.DataFrame) -> Dict[str, Any]:
-        """Analisa tendências semanais"""
+        """Analisa tendências semanais com comparações detalhadas"""
         if len(weekly_df) < 2:
             return {}
         
+        # Pega as últimas 4 semanas para análise
         recent_weeks = weekly_df.tail(4)
-        growth_rate = ((recent_weeks['users'].iloc[-1] - recent_weeks['users'].iloc[0]) / recent_weeks['users'].iloc[0] * 100) if recent_weeks['users'].iloc[0] > 0 else 0
+        
+        # Semana atual vs anterior
+        current_week = recent_weeks.iloc[-1]['users']
+        previous_week = recent_weeks.iloc[-2]['users'] if len(recent_weeks) > 1 else 0
+        
+        # Crescimento semanal
+        weekly_growth = ((current_week - previous_week) / previous_week * 100) if previous_week > 0 else 0
+        
+        # Crescimento mensal (4 semanas)
+        first_week = recent_weeks.iloc[0]['users']
+        monthly_growth = ((current_week - first_week) / first_week * 100) if first_week > 0 else 0
+        
+        # Média e variação
+        avg_weekly = recent_weeks['users'].mean()
+        best_week = recent_weeks['users'].max()
+        worst_week = recent_weeks['users'].min()
         
         return {
-            'crescimento_4_semanas': round(growth_rate, 1),
-            'media_semanal': round(recent_weeks['users'].mean(), 0),
-            'melhor_semana': int(recent_weeks['users'].max()),
-            'pior_semana': int(recent_weeks['users'].min()),
-            'tendencia': 'crescimento' if growth_rate > 0 else 'declínio'
+            'semana_atual': int(current_week),
+            'semana_anterior': int(previous_week),
+            'crescimento_semanal': round(weekly_growth, 1),
+            'crescimento_mensal': round(monthly_growth, 1),
+            'media_semanal': round(avg_weekly, 0),
+            'melhor_semana': int(best_week),
+            'pior_semana': int(worst_week),
+            'tendencia': 'crescimento' if weekly_growth > 0 else 'declínio',
+            'estabilidade': 'alta' if abs(weekly_growth) < 10 else 'baixa'
         }
+    
+    def generate_textual_summary(self) -> str:
+        """Gera resumo textual baseado nos dados extraídos (sem IA)"""
+        try:
+            data = self.extract_dashboard_data()
+            if not data:
+                return "❌ Nenhum dado disponível para análise."
+            
+            kpis = data.get('kpis', {})
+            weekly_trends = data.get('weekly_trends', {})
+            top_pages = data.get('top_pages', [])
+            video_analysis = data.get('video_analysis', {})
+            
+            # Monta resumo textual
+            summary_parts = []
+            
+            # Parágrafo 1: KPIs principais
+            usuarios = kpis.get('usuarios_unicos', 0)
+            pageviews = kpis.get('pageviews', 0)
+            duracao = kpis.get('duracao_media', '0s')
+            
+            summary_parts.append(
+                f"📊 **RESUMO EXECUTIVO - Dashboard GA4 Classplay**\n\n"
+                f"**Performance Geral:** O dashboard registrou {usuarios:,} usuários únicos no período analisado, "
+                f"com {pageviews:,} pageviews totais e duração média de sessão de {duracao}. "
+            )
+            
+            # Parágrafo 2: Comparações semanais
+            if weekly_trends:
+                semana_atual = weekly_trends.get('semana_atual', 0)
+                semana_anterior = weekly_trends.get('semana_anterior', 0)
+                crescimento_semanal = weekly_trends.get('crescimento_semanal', 0)
+                crescimento_mensal = weekly_trends.get('crescimento_mensal', 0)
+                
+                trend_text = "crescimento" if crescimento_semanal > 0 else "declínio"
+                stability_text = "estável" if weekly_trends.get('estabilidade') == 'alta' else "volátil"
+                
+                summary_parts.append(
+                    f"**Comparação Semanal:** A semana atual apresentou {semana_atual:,} usuários "
+                    f"vs {semana_anterior:,} da semana anterior, representando {crescimento_semanal:+.1f}% de variação. "
+                    f"No contexto mensal, observamos {crescimento_mensal:+.1f}% de {trend_text}, "
+                    f"indicando performance {stability_text} no período."
+                )
+            
+            # Parágrafo 3: Top páginas e vídeos
+            if top_pages:
+                top_page = top_pages[0]
+                top_page_title = top_page.get('titulo', 'N/A')
+                top_page_views = top_page.get('pageviews', 0)
+            
+            if video_analysis:
+                total_start = video_analysis.get('total_start', 0)
+                total_progress = video_analysis.get('total_progress', 0)
+                taxa_progresso = video_analysis.get('taxa_progresso', 0)
+                
+                summary_parts.append(
+                    f"**Conteúdo e Engajamento:** A página '{top_page_title}' lidera com {top_page_views:,} visualizações. "
+                    f"Nos vídeos, registramos {total_start:,} eventos de início e {total_progress:,} de progresso, "
+                    f"resultando em taxa de engajamento de {taxa_progresso:.1f}%, "
+                    f"indicando boa retenção do conteúdo audiovisual."
+                )
+            
+            return "\n\n".join(summary_parts)
+            
+        except Exception as e:
+            self.logger.error(f"❌ Erro ao gerar resumo textual: {e}")
+            return f"❌ Erro ao gerar resumo: {str(e)}"
     
     def generate_executive_summary(self) -> Optional[str]:
         """Gera resumo executivo com IA"""

@@ -1386,7 +1386,7 @@ def show_ai_summary(df):
             )
     
     # Botões de ação
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     
     with col1:
         if st.button("🔌 Testar Conexão OpenRouter", type="primary", key="test_openrouter"):
@@ -1419,7 +1419,7 @@ def show_ai_summary(df):
                 st.warning("⚠️ Insira a URL do webhook Slack")
     
     with col3:
-        if st.button("📊 Gerar Resumo Completo", type="success", key="generate_summary"):
+        if st.button("📊 Gerar Resumo Completo", type="primary", key="generate_summary"):
             if openrouter_key and slack_webhook:
                 with st.spinner("Gerando resumo com IA..."):
                     try:
@@ -1427,8 +1427,13 @@ def show_ai_summary(df):
                         ai_generator = initialize_ai_generator(openrouter_key)
                         slack_notifier = initialize_slack(slack_webhook)
                         
-                        # Gera resumo
+                        # Gera resumo (tenta IA primeiro, depois textual)
                         summary = ai_generator.generate_executive_summary()
+                        
+                        if not summary:
+                            # Fallback para resumo textual
+                            summary = ai_generator.generate_textual_summary()
+                            st.info("ℹ️ Usando resumo textual (IA indisponível)")
                         
                         if summary:
                             st.success("✅ Resumo gerado com sucesso!")
@@ -1451,6 +1456,42 @@ def show_ai_summary(df):
                         st.error(f"❌ Erro: {e}")
             else:
                 st.warning("⚠️ Configure as chaves API antes de gerar o resumo")
+    
+    with col4:
+        if st.button("📝 Gerar Resumo Textual", type="secondary", key="generate_textual"):
+            with st.spinner("Gerando resumo textual..."):
+                try:
+                    # Usa chave padrão para inicializar (mesmo que inválida)
+                    ai_generator = initialize_ai_generator(openrouter_key or "dummy_key")
+                    
+                    # Gera resumo textual
+                    summary = ai_generator.generate_textual_summary()
+                    
+                    if summary:
+                        st.success("✅ Resumo textual gerado!")
+                        
+                        # Exibe resumo
+                        st.markdown("### 📝 Resumo Executivo")
+                        st.write(summary)
+                        
+                        # Opção de enviar para Slack se configurado
+                        if slack_webhook:
+                            if st.button("📤 Enviar para Slack", key="send_textual_to_slack"):
+                                with st.spinner("Enviando para Slack..."):
+                                    try:
+                                        slack_notifier = initialize_slack(slack_webhook)
+                                        data = ai_generator.extract_dashboard_data()
+                                        if slack_notifier.send_dashboard_summary(data, summary):
+                                            st.success("✅ Resumo enviado para Slack!")
+                                        else:
+                                            st.error("❌ Falha ao enviar para Slack")
+                                    except Exception as e:
+                                        st.error(f"❌ Erro ao enviar: {e}")
+                    else:
+                        st.error("❌ Falha ao gerar resumo textual")
+                        
+                except Exception as e:
+                    st.error(f"❌ Erro: {e}")
     
     # Estatísticas de uso
     st.markdown("### 📊 Estatísticas de Uso")
