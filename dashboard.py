@@ -171,9 +171,8 @@ def get_video_events_from_csv():
         # Converte títulos para string
         video_start_df['Título do vídeo'] = video_start_df['Título do vídeo'].astype(str)
         
-        # Cria coluna de contagem baseada no índice (assumindo que os números estão na ordem)
-        video_start_df = video_start_df.reset_index(drop=True)
-        video_start_df['video_start'] = range(len(video_start_df), 0, -1)  # Contagem decrescente
+        # Usa a coluna real "Contagem de eventos" ao invés de criar contagem artificial
+        video_start_df['video_start'] = pd.to_numeric(video_start_df['Contagem de eventos'], errors='coerce').fillna(0).astype(int)
         
         # Carrega dados de video_progress
         video_progress_df = pd.read_csv('data/raw/video_progress (2).csv', skiprows=6)
@@ -187,9 +186,8 @@ def get_video_events_from_csv():
         # Converte títulos para string
         video_progress_df['Título do vídeo'] = video_progress_df['Título do vídeo'].astype(str)
         
-        # Cria coluna de contagem baseada no índice
-        video_progress_df = video_progress_df.reset_index(drop=True)
-        video_progress_df['video_progress'] = range(len(video_progress_df), 0, -1)  # Contagem decrescente
+        # Usa a coluna real "Contagem de eventos" ao invés de criar contagem artificial
+        video_progress_df['video_progress'] = pd.to_numeric(video_progress_df['Contagem de eventos'], errors='coerce').fillna(0).astype(int)
         
         # Faz merge dos dados
         video_events = pd.merge(
@@ -1364,44 +1362,39 @@ def show_ai_summary(df):
         st.error("❌ Módulos de IA não disponíveis. Verifique as dependências.")
         return
     
-    # Configurações de API
+    # Configurações de API (apenas informações)
     st.markdown("### ⚙️ Configurações de API")
     
-    with st.expander("🔧 Configurações Avançadas", expanded=True):
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            openrouter_key = st.text_input(
-                "Chave API OpenRouter:",
-                value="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",
-                type="password",
-                key="openrouter_key"
-            )
-        
-        with col2:
-            slack_webhook = st.text_input(
-                "Webhook URL Slack:",
-                placeholder="https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
-                key="slack_webhook"
-            )
+    st.info("""
+    **🔧 Configurações do Sistema:**
+    - Chave API OpenRouter: Configurada no projeto
+    - Rate Limiting: 3 requisições/minuto, 5s entre chamadas
+    - Webhook Slack: Configure abaixo para envio automático
+    """)
+    
+    with st.expander("🔗 Configuração Slack", expanded=False):
+        slack_webhook = st.text_input(
+            "Webhook URL Slack:",
+            placeholder="https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+            key="slack_webhook"
+        )
     
     # Botões de ação
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
         if st.button("🔌 Testar Conexão OpenRouter", type="primary", key="test_openrouter"):
-            if openrouter_key:
-                with st.spinner("Testando conexão..."):
-                    try:
-                        client = initialize_openrouter(openrouter_key)
-                        if client.test_connection():
-                            st.success("✅ Conexão OpenRouter funcionando!")
-                        else:
-                            st.error("❌ Falha na conexão OpenRouter")
-                    except Exception as e:
-                        st.error(f"❌ Erro: {e}")
-            else:
-                st.warning("⚠️ Insira a chave API OpenRouter")
+            with st.spinner("Testando conexão..."):
+                try:
+                    # Usa a chave configurada no projeto
+                    api_key = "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"
+                    client = initialize_openrouter(api_key)
+                    if client.test_connection():
+                        st.success("✅ Conexão OpenRouter funcionando!")
+                    else:
+                        st.error("❌ Falha na conexão OpenRouter")
+                except Exception as e:
+                    st.error(f"❌ Erro: {e}")
     
     with col2:
         if st.button("🔗 Testar Conexão Slack", type="secondary", key="test_slack"):
@@ -1420,11 +1413,12 @@ def show_ai_summary(df):
     
     with col3:
         if st.button("📊 Gerar Resumo Completo", type="primary", key="generate_summary"):
-            if openrouter_key and slack_webhook:
+            if slack_webhook:
                 with st.spinner("Gerando resumo com IA..."):
                     try:
-                        # Inicializa sistemas
-                        ai_generator = initialize_ai_generator(openrouter_key)
+                        # Usa a chave configurada no projeto
+                        api_key = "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"
+                        ai_generator = initialize_ai_generator(api_key)
                         slack_notifier = initialize_slack(slack_webhook)
                         
                         # Gera resumo (tenta IA primeiro, depois textual)
@@ -1455,14 +1449,15 @@ def show_ai_summary(df):
                     except Exception as e:
                         st.error(f"❌ Erro: {e}")
             else:
-                st.warning("⚠️ Configure as chaves API antes de gerar o resumo")
+                st.warning("⚠️ Configure o webhook Slack antes de gerar o resumo")
     
     with col4:
         if st.button("📝 Gerar Resumo Textual", type="secondary", key="generate_textual"):
             with st.spinner("Gerando resumo textual..."):
                 try:
-                    # Usa chave padrão para inicializar (mesmo que inválida)
-                    ai_generator = initialize_ai_generator(openrouter_key or "dummy_key")
+                    # Usa a chave configurada no projeto
+                    api_key = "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"
+                    ai_generator = initialize_ai_generator(api_key)
                     
                     # Gera resumo textual
                     summary = ai_generator.generate_textual_summary()

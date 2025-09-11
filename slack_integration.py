@@ -20,9 +20,11 @@ import logging
 class SlackNotifier:
     """Cliente para envio de notificações via Slack"""
     
-    def __init__(self, webhook_url: str, bot_token: Optional[str] = None):
+    def __init__(self, webhook_url: str, bot_token: Optional[str] = None, client_id: str = None, client_secret: str = None):
         self.webhook_url = webhook_url
         self.bot_token = bot_token
+        self.client_id = client_id
+        self.client_secret = client_secret
         self.base_url = "https://slack.com/api"
         
         # Configuração de logging

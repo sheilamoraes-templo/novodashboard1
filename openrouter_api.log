@@ -1,0 +1,4 @@
+2025-09-11 00:00:27,934 - INFO - 🔌 Testando conexão com OpenRouter API...
+2025-09-11 00:00:27,936 - INFO - 🚀 Fazendo requisição para chat/completions (tentativa 1)
+2025-09-11 00:00:28,340 - ERROR - ❌ Erro de autenticação (401): {"error":{"message":"User not found.","code":401}}
+2025-09-11 00:00:28,340 - ERROR - ❌ Falha na conexão com OpenRouter API
